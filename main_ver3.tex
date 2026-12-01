@@ -57,7 +57,7 @@
 
 \address{%
 $^{1}$ \quad Department of Statistics and Actuarial Science, Simon Fraser University, Burnaby, BC V5A 1S6, Canada\\
-$^{2}$ \quad Department of Next Generation Smart Energy System Convergence, Gachon University, Republic of Korea}
+$^{2}$ \quad Department of Next Generation Smart Energy System Convergence, Gachon University, Seongnam-si, Republic of Korea}
 
 \corres{Correspondence: himchan\_jeong@sfu.ca}
 
@@ -79,19 +79,6 @@ Insurance claim costs have a large mass at zero, a heavy right tail and a varian
 
 Classical credibility treats the latent risk of a policyholder as constant over time, so past years are exchangeable and receive equal weight. In practice, driving habits, occupation, health and exposure change, so the latent risk evolves. Recent experience is then more informative than old experience. Evolutionary credibility models make this explicit by letting the latent risk follow a stationary process \citep{gerber1975,sundt1981,albrecht1985,buhlmann2005course}. In frequency models with autoregressive random effects, the resulting premiums discount the age of claims \citep{pinquet2001,bolance2003}.
 
-This paper develops evolutionary credibility for Tweedie claim costs inside a GLM rating structure. Conditional on a multiplicative latent factor $\theta_{it}$ with mean one, the claim cost $Z_{it}$ of policyholder $i$ in year $t$ is Tweedie with mean $\mu_{it}\theta_{it}$, where $\mu_{it}=\exp(\bx_{it}^\top\bbeta)$. The latent factor is only assumed to be second-order stationary with autocovariance $\gamma(\ell)$. The contributions are as follows.
-\begin{enumerate}
-\item \textbf{A closed-form premium for any stationary latent process (Theorem~\ref{thm:main}).} The best linear predictor of next year's claim cost is the GLM premium times a credibility factor computed from $\gamma(\cdot)$ and a single nugget constant $a=\phi\,\E[\theta^p]$. The within-policy noise enters through a heteroscedastic, covariate-dependent diagonal term $a\mu_{it}^{p-2}$. The independent, exchangeable (static), $\theta$-scale AR(1) and log-normal AR(1) cases are corollaries. The exchangeable case reproduces the Tweedie credibility estimator of \citet{ohlsson2006exact}.
-\item \textbf{Structural results for AR(1) dependence (Proposition~\ref{prop:kalman}).} The premium has an updating-type (Kalman) recursion that costs $O(T)$ operations per policy. All weights are positive and add up to less than the autoregressive parameter $\rho$. The premium is therefore always positive, and the maximal bonus is bounded by $\rho$. We also give conditions under which recent years receive more weight than older ones, and show that this ordering can fail when the GLM mean changes over time.
-\item \textbf{Semi-parametric GMM estimation and tests (Section~\ref{sec:estimation}).} Every input of the premium is identified by second moments of the standardized residuals $e_{it}=Z_{it}/\mu_{it}-1$. Our two-step generalized method of moments (GMM) estimator needs no distributional assumption on the latent process. It has closed-form, precision-weighted moments, stays inside the parameter space, and comes with a sandwich variance that corrects for first-stage estimation of $\bbeta$. It also provides a \citet{hansen1982} specification test and Wald tests of static versus evolutionary credibility and of no dependence.
-\item \textbf{Simulation evidence with estimated parameters (Section~\ref{sec:simulation}).} A simulation study with time-varying covariates shows that the estimator is accurate, the Wald tests have power where the latent signal is non-negligible, and the feasible premium recovers most of the gain of the infeasible oracle-parameter premium. Exact population mean squared errors serve as a unit test of the simulation engine.
-\end{enumerate}
-
-The paper is organized as follows. Section~\ref{sec:literature} reviews related work. Section~\ref{sec:model} presents the model. Section~\ref{sec:premium} derives the premium and its properties. Section~\ref{sec:estimation} develops estimation and inference, and Section~\ref{sec:simulation} reports the simulation study. Section~\ref{sec:discussion} concludes. Proofs and computational details are in the appendices.
-
-%=================================================================
-\section{Related Literature}\label{sec:literature}
-
 \textbf{Tweedie models and credibility.} Tweedie GLMs are widely used for pure premiums because the compound Poisson--gamma representation produces exact zeros and continuous positive amounts \citep{jorgensen1994fitting,smyth2002fitting}. \citet{jewell1974credible} showed that linear credibility is exact Bayesian for conjugate exponential families. \citet{ohlsson2006exact} extended exactness to Tweedie models with a multiplicative random effect. The resulting credibility weights are proportional to $\mu^{2-p}$, the natural Tweedie weights. Related work includes bonus--malus systems with separate frequency and severity components \citep{frangos2001design}, Tweedie models with distribution-free random effects \citep{ma2018tweedie}, and multivariate Tweedie credibility \citep{jeong2024tweedie}. These works treat the latent effect as constant over time.
 
 \textbf{Evolutionary credibility.} \citet{gerber1975} introduced credibility formulas of the updating type, and \citet{sundt1981} developed recursive credibility estimation. In these, the premium is revised each year from the previous premium and the latest observation, which is a Kalman filter. \citet{albrecht1985} derived credibility for Poisson claim counts driven by a weakly stationary latent sequence, with recursive formulas for the coefficients. This is the closest antecedent of Theorem~\ref{thm:main}. Chapter~9 of \citet{buhlmann2005course} presents evolutionary models and their recursive (Kalman) computation in general. \citet{pinquet2001} modelled the age of claims in bonus--malus systems. \citet{bolance2003} estimated and tested autoregressive specifications of random effects in frequency models by moment methods, which is the spirit of our Section~\ref{sec:estimation}. \citet{pinquet2020} studied positivity of credibility weights under long-memory ARFIMA$(0,d,0)$ specifications, which is related to our Proposition~\ref{prop:kalman}. \citet{taylor2018} extended evolutionary credibility to hierarchical structures. Ahn et al. \citep{ahn2021ordering} also studied orderings of evolutionary credibility factors  in relation to the covariance structure of the dynamic random effects.
@@ -100,8 +87,18 @@ The paper is organized as follows. Section~\ref{sec:literature} reviews related 
 
 \textbf{Positioning.} Relative to \citet{albrecht1985} and its successors, this paper adds four elements. First, the conditional response is Tweedie with power variance, so the nugget $a\mu_{it}^{p-2}$ is heteroscedastic and depends on covariates inside a GLM rating structure. Second, the exchangeable special case coincides exactly with \citet{ohlsson2006exact}. Third, we prove positivity and bonus bounds. Fourth, the GMM estimator needs no distributional assumption on $\theta$ and comes with tests of static versus evolutionary credibility. The paper builds on the first author's MSc project \citep{kang2026}.
 
+This paper develops evolutionary credibility for Tweedie claim costs inside a GLM rating structure. Conditional on a multiplicative latent factor $\theta_{it}$ with mean one, the claim cost $Z_{it}$ of policyholder $i$ in year $t$ is Tweedie with mean $\mu_{it}\theta_{it}$, where $\mu_{it}=\exp(\bx_{it}^\top\bbeta)$. The latent factor is only assumed to be second-order stationary with autocovariance $\gamma(\ell)$. The contributions are as follows.
+\begin{enumerate}
+\item \textbf{A closed-form premium for any stationary latent process (Theorem~\ref{thm:main}).} The best linear predictor of next year's claim cost is the GLM premium times a credibility factor computed from $\gamma(\cdot)$ and a single nugget constant $a=\phi\,\E[\theta^p]$. The within-policy noise enters through a heteroscedastic, covariate-dependent diagonal term $a\mu_{it}^{p-2}$. The independent, exchangeable (static), $\theta$-scale AR(1) and log-normal AR(1) cases are corollaries. The exchangeable case reproduces the Tweedie credibility estimator of \citet{ohlsson2006exact}.
+\item \textbf{Structural results for AR(1) dependence (Proposition~\ref{prop:kalman}).} The premium has an updating-type (Kalman) recursion that costs $O(T)$ operations per policy. All weights are positive and add up to less than the autoregressive parameter $\rho$. The premium is therefore always positive, and the maximal bonus is bounded by $\rho$. We also give conditions under which recent years receive more weight than older ones, and show that this ordering can fail when the GLM mean changes over time.
+\item \textbf{Semi-parametric GMM estimation and tests (Section~\ref{sec:estimation}).} Every input of the premium is identified by second moments of the standardized residuals $e_{it}=Z_{it}/\mu_{it}-1$. Our two-step generalized method of moments (GMM) estimator needs no distributional assumption on the latent process. It has closed-form, precision-weighted moments, stays inside the parameter space, and comes with a sandwich variance that corrects for first-stage estimation of $\bbeta$. It also provides a \citet{hansen1982} specification test and Wald tests of static versus evolutionary credibility and of no dependence.
+\item \textbf{Simulation evidence with estimated parameters (Section~\ref{sec:simulation}).} A simulation study with time-varying covariates shows that the estimator is accurate, the Wald tests have power where the latent signal is non-negligible, and the feasible premium recovers most of the gain of the infeasible oracle-parameter premium. Exact population mean squared errors serve as a unit test of the simulation engine.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:model} presents the model and derives the premium and its properties. Section~\ref{sec:estimation} develops estimation and inference, and Section~\ref{sec:simulation} reports the simulation study. Section~\ref{sec:discussion} concludes. Proofs and the exact mean squared error of linear premiums are in the appendices.
+
 %=================================================================
-\section{Model}\label{sec:model}
+\section{Framework for Tweedie Evolutionary Credibility}\label{sec:model}
 
 \subsection{Notation and Assumptions}
 
@@ -170,10 +167,7 @@ The $\theta$-scale autocorrelation $r(\ell)=\{\exp(\sigma_W^2\rho_W^\ell)-1\}/\{
 \item \emph{Other structures:} ARMA, long-memory (ARFIMA) and regime-switching processes for $\log\theta_{it}$ or for $\theta_{it}$. Each implies its own $\gamma(\cdot)$, and Theorem~\ref{thm:main} applies unchanged.
 \end{itemize}
 
-%=================================================================
-\section{The Evolutionary Credibility Premium}\label{sec:premium}
-
-\subsection{General Stationary Latent Processes}
+\subsection{The Evolutionary Credibility Premium for General Stationary Latent Processes}\label{sec:premium}
 
 We suppress the index $i$. Let $\mathcal{F}_T=\{Z_1,\dots,Z_T\}$, with the covariates $\bx_1,\dots,\bx_{T+1}$ treated as known. The (inhomogeneous) linear credibility premium is the best linear predictor
 \[
@@ -309,7 +303,7 @@ where $\widehat\Omega$ is the covariance matrix of the per-policy contributions 
 \begin{equation}\label{eq:md}
 \widehat\bpsi=\argmin_{\bpsi}\ \{\widehat\boeta-\boeta(\bpsi)\}^\top\widehat V^{-1}\{\widehat\boeta-\boeta(\bpsi)\},\qquad \widehat V=I^{-1}\bar A^{-1}\widehat\Omega\bar A^{-\top}.
 \end{equation}
-All structures are therefore fitted to the same $T+1$ summary statistics with their estimated covariance, which is fast and numerically stable. The optimization is carried out over the unrestricted parameters $\log v$ (or $\log\sigma_W^2$), $\operatorname{logit}\rho$ (or $\operatorname{logit}\rho_W$) and $\log a$, so that estimates always lie in the parameter space. We also report two robustness variants of S1, each of which removes one ingredient of the estimator. The \emph{lag-only} variant fits $(v,\rho)$ to the lag moments \eqref{eq:lagmom} alone and takes $\hat a$ from the NP diagonal block. The lag moments are free of the claim noise and do not depend on $p$, $\phi$ or the variance function, whereas the diagonal moment \eqref{eq:diagmom} mixes signal and noise, relies on the nugget being proportional to $\mu_{it}^{p-2}$ and is driven by the heavy-tailed $\hat e_{it}^2$. Comparing the two fits therefore shows how much the diagonal moment adds, and a large discrepancy flags a misspecified variance function or $p$. The \emph{equal-weight} variant sets $w_{it\ell}=\omega_{it}=1$. Because the moment conditions hold for any weights that depend only on covariates, the weights affect efficiency rather than consistency, and this variant measures how much precision they buy, which is expected to matter most when $\mu_{it}$ is very heterogeneous.
+All structures are therefore fitted to the same $T+1$ summary statistics with their estimated covariance, which is fast and numerically stable. The optimization is carried out over $\log v$ (or $\log\sigma_W^2$), $\operatorname{logit}\rho$ (or $\operatorname{logit}\rho_W$) and $\log a$, so that estimates always lie in the parameter space. These are restricted to a wide box ($|\operatorname{logit}\rho|\le10$, $10^{-4}\le v\le10^{2}$ and $10^{-4}\le a\le10^{4}$), which prevents the optimizer from drifting to degenerate solutions with $a\to0$ or $\rho\to1$, where the objective is flat. We also report two robustness variants of S1, each of which removes one ingredient of the estimator. The \emph{lag-only} variant fits $(v,\rho)$ to the lag moments \eqref{eq:lagmom} alone and takes $\hat a$ from the NP diagonal block. The lag moments are free of the claim noise and do not depend on $p$, $\phi$ or the variance function, whereas the diagonal moment \eqref{eq:diagmom} mixes signal and noise, relies on the nugget being proportional to $\mu_{it}^{p-2}$ and is driven by the heavy-tailed $\hat e_{it}^2$. Comparing the two fits therefore shows how much the diagonal moment adds, and a large discrepancy flags a misspecified variance function or $p$. The \emph{equal-weight} variant sets $w_{it\ell}=\omega_{it}=1$. Because the moment conditions hold for any weights that depend only on covariates, the weights affect efficiency rather than consistency, and this variant measures how much precision they buy, which is expected to matter most when $\mu_{it}$ is very heterogeneous.
 
 \textbf{Plug-in premium.} The feasible premium inserts $\hat\mu_{i,T+1}$, $\hat e_{it}$, $\hat q_{it}$, $\gamma(\ell;\widehat\bpsi)$ and $\hat a$ into \eqref{eq:premium}, or into the recursion of Proposition~\ref{prop:kalman} for S1.
 
@@ -400,7 +394,7 @@ Best exchangeable & true & true $a$; $v_s$ optimized & S3 with optimal $v_s$ & c
 \]
 which uses the premium error to remove the irreducible Tweedie noise (Appendix~\ref{app:mse}). The premium error is the squared distance to the true conditional mean $\mu_{i,T+1}\theta_{i,T+1}$, which is the infeasible ideal premium built from the true $\bbeta$ and the realized latent factor; even that premium has out-of-sample MSE $\E[a\mu_{i,T+1}^p]$, the part of the MSE that no premium can remove. The standard error of the share is computed by bootstrapping replications. We also report the fraction of replications in which a method beats the naive premium, and the mean Tweedie deviance. For estimation, we report medians and interquartile ranges (the sampling distributions are skewed), coverage of 95\% Wald intervals, rejection rates of the Wald tests at the 5\% level, and the frequency of estimates near the boundary ($\hat\rho>0.99$ or $\hat v<10^{-3}$).
 
-\textbf{Unit test.} Under correct moments the oracle-parameter premium is the best linear predictor. Its exact population MSE \eqref{eq:exactmse} is therefore a lower bound for every linear premium in expectation, and it must match the simulated oracle-parameter MSE within Monte Carlo error. Table~\ref{tab:exact} confirms this for all cells. In expectation, the ordering is oracle parameters $\le$ best exchangeable $\le$ naive.
+\textbf{Unit test.} Under correct moments the oracle-parameter premium is the best linear predictor. Its exact population MSE \eqref{eq:exactmse} is therefore a lower bound for every linear premium in expectation, and it must match the simulated oracle-parameter MSE within Monte Carlo error. Table~\ref{tab:exact} confirms this: in every cell the simulated value lies within 2.5 Monte Carlo standard errors of the exact one. The simulated values tend to fall slightly below the exact ones, as expected for sample means of very heavy-tailed losses, whose typical realization misses the rare extreme years. In expectation, the ordering is oracle parameters $\le$ best exchangeable $\le$ naive.
 
 \begin{table}[H]
 \caption{Exact population quantities and the unit test. Zero: share of zero claims (\%). Exact MSE of the naive premium, and exact relative MSE reduction (\%) of the oracle-parameter premium (OP) and of the best exchangeable premium (BE) relative to naive. The last two columns compare the exact OP MSE with its simulated value (Monte Carlo SE in parentheses; 500 replications of $I=2000$).\label{tab:exact}}
@@ -411,26 +405,26 @@ which uses the premium error to remove the irreducible Tweedie noise (Appendix~\
 $v$ & $r(1)$ & Zero (\%) & Naive MSE & OP gain (\%) & BE gain (\%) & OP MSE (exact) & OP MSE (simulated) \\
 \midrule
 %BEGIN tab_exact
-0.1 & 0.3 & 54 & 446.6 & 0.01 & 0.00 & 446.6 & 446.8 (2.1) \\
-0.1 & 0.5 & 54 & 446.6 & 0.04 & 0.02 & 446.4 & 446.4 (2.1) \\
-0.1 & 0.7 & 54 & 446.6 & 0.12 & 0.09 & 446.1 & 447.7 (2.2) \\
-0.1 & 0.9 & 54 & 446.6 & 0.32 & 0.32 & 445.2 & 444.5 (2.0) \\
-0.25 & 0.3 & 55 & 492.9 & 0.07 & 0.02 & 492.5 & 495.6 (2.8) \\
-0.25 & 0.5 & 55 & 492.9 & 0.21 & 0.12 & 491.8 & 493.3 (2.8) \\
-0.25 & 0.7 & 55 & 492.9 & 0.56 & 0.44 & 490.1 & 486.4 (2.6) \\
-0.25 & 0.9 & 55 & 492.9 & 1.48 & 1.44 & 485.6 & 483.3 (2.7) \\
-0.5 & 0.3 & 56 & 566.6 & 0.20 & 0.07 & 565.5 & 566.1 (3.9) \\
-0.5 & 0.5 & 56 & 566.6 & 0.64 & 0.35 & 563.0 & 565.1 (3.8) \\
-0.5 & 0.7 & 56 & 566.6 & 1.59 & 1.25 & 557.6 & 552.5 (3.5) \\
-0.5 & 0.9 & 56 & 566.6 & 3.93 & 3.80 & 544.3 & 540.8 (3.5) \\
-1 & 0.3 & 58 & 705.3 & 0.51 & 0.19 & 701.7 & 701.5 (7.3) \\
-1 & 0.5 & 58 & 705.3 & 1.60 & 0.89 & 694.0 & 690.4 (5.9) \\
-1 & 0.7 & 58 & 705.3 & 3.81 & 2.93 & 678.5 & 682.3 (6.3) \\
-1 & 0.9 & 58 & 705.3 & 8.68 & 8.33 & 644.1 & 652.9 (6.3) \\
-2 & 0.3 & 60 & 961.1 & 1.10 & 0.43 & 950.5 & 930.8 (12.3) \\
-2 & 0.5 & 60 & 961.1 & 3.36 & 1.86 & 928.8 & 908.3 (10.8) \\
-2 & 0.7 & 60 & 961.1 & 7.57 & 5.67 & 888.4 & 900.3 (11.5) \\
-2 & 0.9 & 60 & 961.1 & 15.93 & 15.14 & 808.0 & 813.1 (14.2) \\
+0.1 & 0.3 & 54 & 446.8 & 0.01 & 0.00 & 446.8 & 445.8 (1.9) \\
+0.1 & 0.5 & 54 & 446.8 & 0.04 & 0.02 & 446.6 & 446.2 (2.1) \\
+0.1 & 0.7 & 54 & 446.8 & 0.12 & 0.09 & 446.3 & 441.0 (2.1) \\
+0.1 & 0.9 & 54 & 446.8 & 0.32 & 0.32 & 445.4 & 443.9 (1.9) \\
+0.25 & 0.3 & 55 & 493.1 & 0.07 & 0.02 & 492.7 & 491.2 (2.6) \\
+0.25 & 0.5 & 55 & 493.1 & 0.21 & 0.12 & 492.0 & 489.5 (2.5) \\
+0.25 & 0.7 & 55 & 493.1 & 0.56 & 0.44 & 490.3 & 486.9 (2.7) \\
+0.25 & 0.9 & 55 & 493.1 & 1.48 & 1.44 & 485.8 & 480.4 (2.6) \\
+0.5 & 0.3 & 56 & 566.9 & 0.20 & 0.07 & 565.8 & 561.3 (3.8) \\
+0.5 & 0.5 & 56 & 566.9 & 0.64 & 0.35 & 563.3 & 558.4 (3.6) \\
+0.5 & 0.7 & 56 & 566.9 & 1.60 & 1.25 & 557.8 & 552.2 (3.5) \\
+0.5 & 0.9 & 56 & 566.9 & 3.93 & 3.81 & 544.6 & 540.8 (3.4) \\
+1 & 0.3 & 58 & 705.7 & 0.51 & 0.19 & 702.1 & 705.5 (6.5) \\
+1 & 0.5 & 58 & 705.7 & 1.60 & 0.89 & 694.4 & 691.8 (6.6) \\
+1 & 0.7 & 58 & 705.7 & 3.81 & 2.93 & 678.8 & 668.0 (5.6) \\
+1 & 0.9 & 58 & 705.7 & 8.68 & 8.34 & 644.4 & 637.7 (5.1) \\
+2 & 0.3 & 60 & 961.6 & 1.10 & 0.43 & 951.0 & 931.3 (14.5) \\
+2 & 0.5 & 60 & 961.6 & 3.36 & 1.86 & 929.3 & 938.0 (15.2) \\
+2 & 0.7 & 60 & 961.6 & 7.57 & 5.67 & 888.8 & 885.9 (10.3) \\
+2 & 0.9 & 60 & 961.6 & 15.94 & 15.14 & 808.3 & 809.4 (10.2) \\
 %END tab_exact
 \bottomrule
 \end{tabular*}
@@ -441,13 +435,13 @@ $v$ & $r(1)$ & Zero (\%) & Naive MSE & OP gain (\%) & BE gain (\%) & OP MSE (exa
 
 Tables~\ref{tab:estA} and~\ref{tab:infA} and Figure~\ref{fig:box} summarize the estimator. Four findings stand out.
 
-\textbf{Point estimates (Table~\ref{tab:estA}, Figure~\ref{fig:box}).} Both parametric fits recover the latent variance and the lag-1 correlation well whenever there is a non-negligible latent signal. In the central cell ($v=0.5$, $r(1)=0.7$), the medians are $\hat v=0.50$ (S1) and $0.51$ (S2), and $\hat r(1)=0.68$ and $0.67$. The S1 working model is misspecified for $\ell\ge2$, yet its $\hat v$ and $\hat\rho$ are almost indistinguishable from the S2 estimates of $v$ and $r(1)$. At $v=2$, the median S1 estimate of $v$ is 3--13\% below the truth (S2: between $-14\%$ and $+9\%$), a consequence of the very heavy tails of $e_{it}^2$ ($\E[\theta^4]\approx735$). At $v=0.1$, the signal is weak relative to the nugget ($v/(aq)\approx0.03$ for a typical policy). Here $\hat v$ is biased upward, and $\hat r(1)$ is shrunk toward zero when $r(1)$ is small.
+\textbf{Point estimates (Table~\ref{tab:estA}, Figure~\ref{fig:box}).} Both parametric fits recover the latent variance and the lag-1 correlation well whenever there is a non-negligible latent signal. In the central cell ($v=0.5$, $r(1)=0.7$), the medians are $\hat v=0.49$ (S1) and $0.50$ (S2), and $\hat r(1)=0.69$ and $0.68$. The S1 working model is misspecified for $\ell\ge2$, yet its $\hat v$ and $\hat\rho$ are almost indistinguishable from the S2 estimates of $v$ and $r(1)$. At $v=2$, the median S1 estimate of $v$ is 8--12\% below the truth (S2: between $-11\%$ and $+4\%$), a consequence of the very heavy tails of $e_{it}^2$ ($\E[\theta^4]=729$). At $v=0.1$, the signal is weak relative to the nugget ($v/(aq)\approx0.03$ for a typical policy). Here $\hat v$ is biased upward, and $\hat r(1)$ is shrunk toward zero when $r(1)$ is small.
 
-\textbf{Coverage (Table~\ref{tab:infA}).} With $0.25\le v\le1$ and $r(1)\ge0.5$, Wald intervals for $v$ and $r(1)$ under S2 cover the truth in 80--97\% of replications. Coverage drops to 72--88\% in the weak-signal cells ($v=0.1$), where $\hat v$ is noisy and its distribution is skewed, and, for $v$, in the heavy-tailed cells ($v=2$), where the sampling distribution of $\hat v$ is driven by rare extreme squared residuals. Intervals for the nonparametric $\gamma(1)$, a linear moment, are closer to nominal: 89--95\% for $v\le1$ and 78--90\% at $v=2$. Interval estimates of $v$ should therefore be read with caution when the latent signal is weak or the latent variance is large.
+\textbf{Coverage (Table~\ref{tab:infA}).} With $0.25\le v\le1$ and $r(1)\ge0.5$, Wald intervals for $v$ and $r(1)$ under S2 cover the truth in 82--96\% of replications. Coverage drops to 78--88\% in the weak-signal cells ($v=0.1$), where $\hat v$ is noisy and its distribution is skewed, and to 81--87\% for $v$ in the heavy-tailed cells ($v=2$), where the sampling distribution of $\hat v$ is driven by rare extreme squared residuals. Intervals for the nonparametric $\gamma(1)$, a linear moment, are closer to nominal: 89--96\% for $v\le1$ and 80--91\% at $v=2$. Interval estimates of $v$ should therefore be read with caution when the latent signal is weak or the latent variance is large.
 
-\textbf{Static and no-dependence tests (Table~\ref{tab:infA}).} The Wald test of a static latent risk rejects in 8--94\% of replications across the grid. Its power is highest for large $v$ and moderate $r(1)$ and lowest at $r(1)=0.9$, where $\gamma(1),\dots,\gamma(4)$ are nearly flat over a five-year window. The no-dependence test (Table~\ref{tab:infA}) behaves in the opposite way: its power increases with $r(1)$ as well as with $v$, because larger autocovariances are easier to distinguish from zero. It rejects in 7\% of replications in the weakest cell, in 98--100\% whenever $v\ge0.5$ and $r(1)\ge0.5$, and in at least 96\% for every $r(1)$ once $v\ge1$.
+\textbf{Static and no-dependence tests (Table~\ref{tab:infA}).} The Wald test of a static latent risk rejects in 6--94\% of replications across the grid. Its power is highest for large $v$ and moderate $r(1)$ and lowest at $r(1)=0.9$, where $\gamma(1),\dots,\gamma(4)$ are nearly flat over a five-year window. The no-dependence test (Table~\ref{tab:infA}) behaves in the opposite way: its power increases with $r(1)$ as well as with $v$, because larger autocovariances are easier to distinguish from zero. It rejects in 7\% of replications in the weakest cell, in 99--100\% whenever $v\ge0.5$ and $r(1)\ge0.5$, and in at least 97\% for every $r(1)$ once $v\ge1$.
 
-\textbf{Boundary (Table~\ref{tab:infA}).} Fits with $\hat\rho>0.99$ or $\hat v<10^{-3}$ occur in up to 28\% of replications at $v=0.1$, but in at most 2\% when $v\ge0.5$ and $r(1)\le0.7$. Thanks to the reparametrization, such fits remain usable; they correspond to static-like premiums with a small credibility weight.
+\textbf{Boundary (Table~\ref{tab:infA}).} Fits with $\hat\rho>0.99$ or $\hat v<10^{-3}$ occur in up to 29\% of replications at $v=0.1$, but in at most 1.4\% when $v\ge0.5$ and $r(1)\le0.7$. Thanks to the reparametrization, such fits remain usable; they correspond to static-like premiums with a small credibility weight.
 
 \begin{table}[H]
 \caption{Study A: sampling distribution of the latent-process estimates, as median [interquartile range] over 500 replications. S1 is the $\theta$-scale AR(1) working model and S2 is the correctly specified log-normal AR(1) model. The truth is $(v,r(1))$ in the first two columns.\label{tab:estA}}
@@ -458,26 +452,26 @@ Tables~\ref{tab:estA} and~\ref{tab:infA} and Figure~\ref{fig:box} summarize the 
 $v$ & $r(1)$ & S1: $\hat v$ & S1: $\hat r(1)=\hat\rho$ & S2: $\hat v$ & S2: $\hat r(1)$ \\
 \midrule
 %BEGIN tab_estA
-0.1 & 0.3 & 0.13 [0.04, 0.29] & 0.18 [0.03, 0.53] & 0.13 [0.04, 0.29] & 0.19 [0.03, 0.54] \\
-0.1 & 0.5 & 0.15 [0.06, 0.30] & 0.33 [0.11, 0.63] & 0.15 [0.06, 0.30] & 0.34 [0.12, 0.64] \\
-0.1 & 0.7 & 0.13 [0.08, 0.25] & 0.55 [0.31, 0.86] & 0.14 [0.08, 0.25] & 0.55 [0.31, 0.86] \\
-0.1 & 0.9 & 0.12 [0.08, 0.20] & 0.79 [0.58, 1.00] & 0.12 [0.09, 0.20] & 0.79 [0.58, 1.00] \\
-0.25 & 0.3 & 0.27 [0.13, 0.49] & 0.27 [0.12, 0.49] & 0.27 [0.13, 0.49] & 0.26 [0.12, 0.48] \\
-0.25 & 0.5 & 0.27 [0.17, 0.45] & 0.46 [0.29, 0.63] & 0.28 [0.17, 0.46] & 0.44 [0.28, 0.62] \\
-0.25 & 0.7 & 0.27 [0.18, 0.38] & 0.67 [0.50, 0.80] & 0.28 [0.19, 0.40] & 0.65 [0.48, 0.80] \\
-0.25 & 0.9 & 0.26 [0.21, 0.32] & 0.88 [0.79, 0.97] & 0.26 [0.21, 0.32] & 0.87 [0.78, 0.97] \\
-0.5 & 0.3 & 0.52 [0.33, 0.80] & 0.29 [0.17, 0.42] & 0.53 [0.33, 0.80] & 0.27 [0.17, 0.41] \\
-0.5 & 0.5 & 0.52 [0.37, 0.74] & 0.49 [0.35, 0.61] & 0.53 [0.38, 0.79] & 0.47 [0.32, 0.59] \\
-0.5 & 0.7 & 0.50 [0.40, 0.62] & 0.68 [0.60, 0.76] & 0.51 [0.41, 0.64] & 0.67 [0.58, 0.75] \\
-0.5 & 0.9 & 0.49 [0.42, 0.58] & 0.89 [0.82, 0.94] & 0.50 [0.42, 0.58] & 0.88 [0.81, 0.95] \\
-1 & 0.3 & 1.02 [0.73, 1.47] & 0.29 [0.20, 0.39] & 1.07 [0.76, 1.54] & 0.27 [0.19, 0.36] \\
-1 & 0.5 & 0.99 [0.77, 1.24] & 0.51 [0.41, 0.59] & 1.07 [0.79, 1.33] & 0.47 [0.37, 0.56] \\
-1 & 0.7 & 0.94 [0.80, 1.14] & 0.69 [0.63, 0.76] & 0.98 [0.81, 1.20] & 0.67 [0.59, 0.75] \\
-1 & 0.9 & 0.95 [0.82, 1.10] & 0.88 [0.83, 0.93] & 0.95 [0.82, 1.11] & 0.88 [0.82, 0.93] \\
-2 & 0.3 & 1.95 [1.40, 2.68] & 0.30 [0.22, 0.40] & 2.17 [1.56, 3.01] & 0.26 [0.19, 0.34] \\
-2 & 0.5 & 1.77 [1.43, 2.26] & 0.52 [0.43, 0.59] & 1.97 [1.51, 2.63] & 0.46 [0.37, 0.55] \\
-2 & 0.7 & 1.80 [1.53, 2.15] & 0.70 [0.65, 0.75] & 1.88 [1.53, 2.30] & 0.67 [0.60, 0.74] \\
-2 & 0.9 & 1.74 [1.46, 2.03] & 0.89 [0.84, 0.94] & 1.72 [1.42, 2.02] & 0.89 [0.84, 0.95] \\
+0.1 & 0.3 & 0.16 [0.05, 0.32] & 0.19 [0.03, 0.44] & 0.16 [0.05, 0.32] & 0.18 [0.03, 0.44] \\
+0.1 & 0.5 & 0.14 [0.06, 0.27] & 0.34 [0.14, 0.67] & 0.14 [0.06, 0.27] & 0.34 [0.14, 0.68] \\
+0.1 & 0.7 & 0.14 [0.08, 0.26] & 0.54 [0.27, 0.81] & 0.14 [0.08, 0.26] & 0.54 [0.27, 0.81] \\
+0.1 & 0.9 & 0.12 [0.09, 0.20] & 0.80 [0.58, 1.00] & 0.12 [0.09, 0.20] & 0.80 [0.57, 1.00] \\
+0.25 & 0.3 & 0.27 [0.13, 0.47] & 0.27 [0.12, 0.50] & 0.27 [0.13, 0.47] & 0.27 [0.12, 0.51] \\
+0.25 & 0.5 & 0.28 [0.17, 0.43] & 0.46 [0.31, 0.64] & 0.29 [0.17, 0.43] & 0.45 [0.30, 0.64] \\
+0.25 & 0.7 & 0.27 [0.20, 0.38] & 0.66 [0.52, 0.79] & 0.27 [0.20, 0.39] & 0.65 [0.50, 0.79] \\
+0.25 & 0.9 & 0.26 [0.21, 0.32] & 0.87 [0.77, 0.96] & 0.26 [0.21, 0.32] & 0.87 [0.76, 0.96] \\
+0.5 & 0.3 & 0.55 [0.33, 0.83] & 0.27 [0.17, 0.43] & 0.55 [0.34, 0.85] & 0.26 [0.17, 0.42] \\
+0.5 & 0.5 & 0.55 [0.38, 0.76] & 0.46 [0.34, 0.57] & 0.58 [0.39, 0.80] & 0.44 [0.32, 0.55] \\
+0.5 & 0.7 & 0.49 [0.39, 0.61] & 0.69 [0.59, 0.79] & 0.50 [0.40, 0.64] & 0.68 [0.57, 0.78] \\
+0.5 & 0.9 & 0.49 [0.42, 0.59] & 0.88 [0.81, 0.95] & 0.49 [0.42, 0.59] & 0.88 [0.80, 0.95] \\
+1 & 0.3 & 1.06 [0.70, 1.47] & 0.29 [0.19, 0.40] & 1.11 [0.73, 1.55] & 0.26 [0.18, 0.37] \\
+1 & 0.5 & 0.98 [0.77, 1.27] & 0.49 [0.41, 0.58] & 1.05 [0.81, 1.42] & 0.45 [0.36, 0.54] \\
+1 & 0.7 & 0.95 [0.79, 1.15] & 0.70 [0.64, 0.77] & 0.99 [0.81, 1.20] & 0.67 [0.60, 0.75] \\
+1 & 0.9 & 0.95 [0.84, 1.08] & 0.88 [0.82, 0.94] & 0.95 [0.84, 1.09] & 0.87 [0.81, 0.93] \\
+2 & 0.3 & 1.83 [1.32, 2.65] & 0.31 [0.22, 0.42] & 2.08 [1.47, 3.05] & 0.26 [0.19, 0.36] \\
+2 & 0.5 & 1.81 [1.44, 2.26] & 0.51 [0.44, 0.60] & 2.02 [1.56, 2.62] & 0.45 [0.37, 0.55] \\
+2 & 0.7 & 1.75 [1.48, 2.07] & 0.71 [0.65, 0.76] & 1.83 [1.53, 2.22] & 0.68 [0.61, 0.75] \\
+2 & 0.9 & 1.78 [1.50, 2.05] & 0.89 [0.83, 0.94] & 1.79 [1.50, 2.07] & 0.89 [0.82, 0.93] \\
 %END tab_estA
 \bottomrule
 \end{tabular*}
@@ -493,28 +487,28 @@ $v$ & $r(1)$ & S1: $\hat v$ & S1: $\hat r(1)=\hat\rho$ & S2: $\hat v$ & S2: $\ha
 \cmidrule(lr){3-5}\cmidrule(lr){6-7}
 $v$ & $r(1)$ & $v$ (S2) & $r(1)$ (S2) & $\gamma(1)$ (NP) & Static & No-dep. & Bnd. \\
 \midrule
-%BEGIN tab_infA2
-0.1 & 0.3 & 71.6 & 81.6 & 93.2 & 8.2 & 7.2 & 20.0 \\
-0.1 & 0.5 & 79.4 & 74.6 & 94.6 & 8.4 & 13.4 & 14.8 \\
-0.1 & 0.7 & 86.0 & 80.4 & 94.4 & 11.2 & 34.4 & 20.2 \\
-0.1 & 0.9 & 87.8 & 84.8 & 92.8 & 7.6 & 62.2 & 27.8 \\
-0.25 & 0.3 & 86.2 & 80.0 & 95.2 & 18.0 & 23.6 & 6.0 \\
-0.25 & 0.5 & 90.8 & 81.4 & 93.8 & 24.2 & 62.8 & 5.4 \\
-0.25 & 0.7 & 91.2 & 89.2 & 93.8 & 24.8 & 96.2 & 7.8 \\
-0.25 & 0.9 & 94.8 & 95.2 & 93.0 & 10.4 & 100.0 & 19.8 \\
-0.5 & 0.3 & 87.6 & 82.4 & 93.2 & 38.0 & 59.4 & 1.6 \\
-0.5 & 0.5 & 87.8 & 80.4 & 92.2 & 54.4 & 98.2 & 0.4 \\
-0.5 & 0.7 & 93.0 & 90.0 & 92.4 & 50.6 & 99.8 & 1.0 \\
-0.5 & 0.9 & 97.2 & 95.6 & 94.0 & 14.2 & 100.0 & 14.4 \\
-1 & 0.3 & 85.4 & 81.4 & 93.4 & 71.0 & 96.0 & 0.4 \\
-1 & 0.5 & 88.8 & 85.4 & 92.8 & 83.0 & 100.0 & 0.0 \\
-1 & 0.7 & 89.0 & 87.4 & 89.8 & 72.4 & 99.8 & 0.0 \\
-1 & 0.9 & 91.0 & 92.4 & 89.4 & 24.8 & 99.8 & 9.4 \\
-2 & 0.3 & 87.8 & 79.2 & 90.2 & 90.8 & 99.0 & 0.0 \\
-2 & 0.5 & 85.4 & 80.8 & 85.0 & 94.2 & 99.8 & 0.0 \\
-2 & 0.7 & 82.2 & 83.0 & 85.4 & 83.2 & 100.0 & 0.6 \\
-2 & 0.9 & 75.2 & 92.6 & 78.4 & 27.8 & 99.4 & 7.8 \\
-%END tab_infA2
+%BEGIN tab_infA
+0.1 & 0.3 & 80.8 & 78.4 & 94.0 & 9.0 & 7.4 & 16.4 \\
+0.1 & 0.5 & 86.6 & 80.8 & 93.2 & 8.6 & 13.6 & 16.8 \\
+0.1 & 0.7 & 83.8 & 77.6 & 94.2 & 12.0 & 35.4 & 17.8 \\
+0.1 & 0.9 & 88.2 & 85.0 & 95.8 & 5.8 & 64.6 & 28.6 \\
+0.25 & 0.3 & 88.4 & 80.6 & 95.0 & 14.0 & 20.4 & 8.2 \\
+0.25 & 0.5 & 89.2 & 83.2 & 95.8 & 27.8 & 66.8 & 5.4 \\
+0.25 & 0.7 & 90.4 & 86.8 & 94.6 & 23.4 & 96.2 & 7.0 \\
+0.25 & 0.9 & 95.6 & 94.6 & 94.8 & 12.0 & 100.0 & 20.8 \\
+0.5 & 0.3 & 85.8 & 80.2 & 96.2 & 38.4 & 66.6 & 1.4 \\
+0.5 & 0.5 & 87.6 & 81.8 & 92.2 & 57.0 & 98.6 & 0.6 \\
+0.5 & 0.7 & 93.2 & 89.4 & 92.0 & 43.4 & 100.0 & 0.6 \\
+0.5 & 0.9 & 95.4 & 92.6 & 91.8 & 17.6 & 99.8 & 14.2 \\
+1 & 0.3 & 86.0 & 81.2 & 92.0 & 72.2 & 97.0 & 0.0 \\
+1 & 0.5 & 88.0 & 85.2 & 91.0 & 85.0 & 99.8 & 0.0 \\
+1 & 0.7 & 89.4 & 91.2 & 91.0 & 72.4 & 100.0 & 0.0 \\
+1 & 0.9 & 92.6 & 93.2 & 88.6 & 25.8 & 100.0 & 7.4 \\
+2 & 0.3 & 85.0 & 78.4 & 91.4 & 93.0 & 98.8 & 0.0 \\
+2 & 0.5 & 84.4 & 83.2 & 86.0 & 94.2 & 100.0 & 0.0 \\
+2 & 0.7 & 87.0 & 86.4 & 83.2 & 82.2 & 100.0 & 0.4 \\
+2 & 0.9 & 81.0 & 90.0 & 79.6 & 27.8 & 99.8 & 8.2 \\
+%END tab_infA
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -523,13 +517,13 @@ $v$ & $r(1)$ & $v$ (S2) & $r(1)$ (S2) & $\gamma(1)$ (NP) & Static & No-dep. & Bn
 
 Table~\ref{tab:predB} and Figures~\ref{fig:heatmap}--\ref{fig:gain} report predictive performance in year $T+1$.
 
-\textbf{Size of the attainable gain (Table~\ref{tab:exact}, Figure~\ref{fig:gain}).} Even the infeasible oracle-parameter premium reduces the out-of-sample MSE of claim costs only by 0.01--16\% (Table~\ref{tab:exact}). Most of the MSE is irreducible Tweedie noise around $\mu_{T+1}\theta_{T+1}$. On the premium-error scale, which is what a pricing actuary controls, the oracle gains are much larger: 1.3--45\% (Figure~\ref{fig:gain}). As theory predicts, the gain increases with both $v$ and $r(1)$. With correct moments, the ordering oracle parameters $\le$ best exchangeable $\le$ naive holds exactly in every cell.
+\textbf{Size of the attainable gain (Table~\ref{tab:exact}, Figure~\ref{fig:gain}).} Even the infeasible oracle-parameter premium reduces the out-of-sample MSE of claim costs only by 0.01--16\% (Table~\ref{tab:exact}). Most of the MSE is irreducible Tweedie noise around $\mu_{T+1}\theta_{T+1}$. On the premium-error scale, which is what a pricing actuary controls, the oracle gains are much larger: 1.3--46\% (Figure~\ref{fig:gain}). As theory predicts, the gain increases with both $v$ and $r(1)$. With correct moments, the ordering oracle parameters $\le$ best exchangeable $\le$ naive holds exactly in every cell.
 
-\textbf{Feasible premium (Table~\ref{tab:predB}, Figures~\ref{fig:heatmap} and~\ref{fig:gain}).} The S1 premium with estimated parameters captures 80--97\% of the oracle gain whenever $v\ge0.25$ and $r(1)\ge0.7$, or $v\ge0.5$ and $r(1)\ge0.5$ (Figure~\ref{fig:heatmap}). In the central cell, for example, S1 reduces the premium error by 10.2\% against an oracle value of 11.1\%. In those cells it beats the naive premium in 97--100\% of replications. When the oracle gain itself is tiny ($v=0.1$ with $r(1)\le0.5$, an oracle MSE gain of at most 0.04\%), estimation noise consumes the gain. The S1 premium is then about as good as the naive premium (relative MSE differences within $\pm0.02\%$), but the share of the gain is not meaningful. S1 and S2 are practically indistinguishable, so the convenient $\theta$-scale AR(1) structure, with the positivity and recursion of Proposition~\ref{prop:kalman}, loses nothing against the correctly specified log-normal structure.
+\textbf{Feasible premium (Table~\ref{tab:predB}, Figures~\ref{fig:heatmap} and~\ref{fig:gain}).} The S1 premium with estimated parameters captures 80--97\% of the oracle gain whenever $v\ge0.25$ and $r(1)\ge0.7$, or $v\ge0.5$ and $r(1)\ge0.5$ (Figure~\ref{fig:heatmap}). In the central cell, for example, S1 reduces the premium error by 10.0\% against an oracle value of 10.9\%. In those cells it beats the naive premium in 97--100\% of replications. When the oracle gain itself is tiny ($v=0.1$ with $r(1)\le0.5$, an oracle MSE gain of at most 0.04\%), estimation noise consumes the gain. The S1 premium is then about as good as the naive premium (relative MSE differences within $\pm0.02\%$), but the share of the gain is not meaningful. S1 and S2 are practically indistinguishable, so the convenient $\theta$-scale AR(1) structure, with the positivity and recursion of Proposition~\ref{prop:kalman}, loses nothing against the correctly specified log-normal structure.
 
-\textbf{Static benchmark (Table~\ref{tab:predB}).} The fitted static premium is never materially worse than the naive premium; its largest loss is 0.03\% of MSE. This contradicts the view that pooling past claims can be harmful under serial dependence: that conclusion arises only when the full $\Var\theta$ is plugged into an exchangeable formula, whereas a fitted exchangeable model estimates the average covariance. The static premium captures substantially less of the gain than S1 at low and moderate persistence (e.g., 37\% versus 84\% at $v=0.5$, $r(1)=0.5$). At $r(1)=0.9$, the two are close, because a five-year window of a highly persistent process is nearly exchangeable. Even then, S1 has the smaller premium error in 58--76\% of the replications with $v\ge0.25$.
+\textbf{Static benchmark (Table~\ref{tab:predB}).} The fitted static premium is never materially worse than the naive premium; its largest loss is 0.03\% of MSE. This contradicts the view that pooling past claims can be harmful under serial dependence: that conclusion arises only when the full $\Var\theta$ is plugged into an exchangeable formula, whereas a fitted exchangeable model estimates the average covariance. The static premium captures substantially less of the gain than S1 at low and moderate persistence (e.g., 39\% versus 86\% at $v=0.5$, $r(1)=0.5$). At $r(1)=0.9$, the two are close, because a five-year window of a highly persistent process is nearly exchangeable. Even then, S1 has the smaller premium error in 61--78\% of the replications with $v\ge0.25$.
 
-\textbf{Variants (Table~\ref{tab:variants}).} Table~\ref{tab:variants} compares estimator variants. Joint GMM (S1) gains most over the lag-only variant where the lag moments are weak: by 16--28 percentage points of the oracle gain at $r(1)=0.3$ (for $v\ge0.25$) and by up to 14 points at $r(1)=0.5$. There, the diagonal moments carry real information about $v$. At $r(1)\ge0.7$ the differences are small ($-1$ to $8$ points). In the baseline design, equal weights lose 0--8 points, because the residuals are already standardized and $\mu$ is moderately heterogeneous. In the more heterogeneous design (last row of Table~\ref{tab:variants}), the precision weights matter more: the joint GMM captures 98\% of the gain, the equal-weight variant only 75\%. The nonparametric plug-in premium is unreliable. Its noisy $\hat\gamma(\ell)$ and extrapolated $\hat\gamma(T)$ occasionally produce extreme or negative premiums (up to 567 nonpositive premiums out of $10^6$ in a cell), which destroys its mean deviance. The NP estimates are therefore best used for testing, not pricing. Neither S1 (by Proposition~\ref{prop:kalman}) nor S2 (empirically) produced a single nonpositive premium. On the deviance scale, S1 improves on the naive premium in every cell with $v\ge0.25$.
+\textbf{Variants (Table~\ref{tab:variants}).} Table~\ref{tab:variants} compares estimator variants. Joint GMM (S1) gains most over the lag-only variant where the lag moments are weak: by 10--31 percentage points of the oracle gain at $r(1)=0.3$ (for $v\ge0.25$) and by up to 14 points at $r(1)=0.5$. There, the diagonal moments carry real information about $v$. At $r(1)\ge0.7$ the differences are small ($-2$ to $7$ points). In the baseline design, equal weights lose 0--7 points, because the residuals are already standardized and $\mu$ is moderately heterogeneous. In the more heterogeneous design (last row of Table~\ref{tab:variants}), the precision weights matter more: the joint GMM captures 96\% of the gain, the equal-weight variant only 83\%. The nonparametric plug-in premium is unreliable. Its noisy $\hat\gamma(\ell)$ and extrapolated $\hat\gamma(T)$ occasionally produce extreme or negative premiums (up to 791 nonpositive premiums out of $10^6$ in a cell), which destroys its mean deviance. The NP estimates are therefore best used for testing, not pricing. Neither S1 (by Proposition~\ref{prop:kalman}) nor S2 (empirically) produced a single nonpositive premium. On the deviance scale, S1 improves on the naive premium in every cell with $v\ge0.25$.
 
 \begin{table}[H]
 \caption{Study B: relative reduction (\%) of out-of-sample MSE versus the naive premium (paired, mean over 500 replications, with Monte Carlo SE in parentheses), share (\%) of the oracle gain captured on the premium-error scale, and the share (\%) of replications in which S1 has a smaller premium error than naive. OP: oracle parameters.\label{tab:predB}}
@@ -542,26 +536,26 @@ Table~\ref{tab:predB} and Figures~\ref{fig:heatmap}--\ref{fig:gain} report predi
 $v$ & $r(1)$ & Static & S1 & S2 & OP & Static & S1 & S2 & naive (\%) \\
 \midrule
 %BEGIN tab_predB
-0.1 & 0.3 & $-$0.03 (0.01) & $-$0.01 (0.01) & $-$0.01 (0.01) & 0.06 (0.01) & $-$35 & $-$10 & $-$10 & 67 \\
-0.1 & 0.5 & $-$0.01 (0.01) & 0.01 (0.01) & 0.01 (0.01) & 0.10 (0.01) & $-$9 & 15 & 16 & 76 \\
-0.1 & 0.7 & 0.06 (0.01) & 0.07 (0.01) & 0.08 (0.01) & 0.16 (0.01) & 32 & 43 & 43 & 88 \\
-0.1 & 0.9 & 0.29 (0.02) & 0.26 (0.02) & 0.26 (0.02) & 0.36 (0.02) & 76 & 67 & 68 & 98 \\
-0.25 & 0.3 & $-$0.03 (0.01) & 0.04 (0.01) & 0.04 (0.01) & 0.10 (0.01) & $-$13 & 35 & 36 & 77 \\
-0.25 & 0.5 & 0.04 (0.02) & 0.14 (0.02) & 0.14 (0.02) & 0.21 (0.02) & 29 & 68 & 69 & 89 \\
-0.25 & 0.7 & 0.32 (0.03) & 0.41 (0.03) & 0.41 (0.03) & 0.52 (0.03) & 63 & 80 & 80 & 99 \\
-0.25 & 0.9 & 1.41 (0.05) & 1.40 (0.05) & 1.40 (0.05) & 1.55 (0.05) & 92 & 91 & 91 & 100 \\
-0.5 & 0.3 & 0.00 (0.02) & 0.14 (0.02) & 0.14 (0.02) & 0.22 (0.02) & 9 & 65 & 66 & 87 \\
-0.5 & 0.5 & 0.25 (0.03) & 0.57 (0.04) & 0.57 (0.04) & 0.68 (0.04) & 37 & 84 & 85 & 97 \\
-0.5 & 0.7 & 1.16 (0.06) & 1.50 (0.06) & 1.50 (0.06) & 1.65 (0.06) & 71 & 92 & 92 & 100 \\
-0.5 & 0.9 & 3.39 (0.10) & 3.48 (0.09) & 3.48 (0.09) & 3.65 (0.10) & 94 & 95 & 95 & 100 \\
-1 & 0.3 & 0.09 (0.02) & 0.41 (0.03) & 0.42 (0.03) & 0.50 (0.03) & 19 & 81 & 83 & 92 \\
-1 & 0.5 & 0.69 (0.06) & 1.46 (0.06) & 1.47 (0.06) & 1.57 (0.06) & 45 & 93 & 93 & 98 \\
-1 & 0.7 & 2.80 (0.10) & 3.69 (0.11) & 3.70 (0.11) & 3.89 (0.11) & 73 & 95 & 95 & 100 \\
-1 & 0.9 & 8.20 (0.19) & 8.39 (0.19) & 8.40 (0.19) & 8.65 (0.19) & 95 & 97 & 97 & 100 \\
-2 & 0.3 & 0.32 (0.04) & 1.01 (0.06) & 1.03 (0.05) & 1.15 (0.06) & 30 & 91 & 92 & 94 \\
-2 & 0.5 & 1.62 (0.09) & 3.06 (0.12) & 3.03 (0.12) & 3.26 (0.13) & 49 & 95 & 94 & 98 \\
-2 & 0.7 & 5.29 (0.21) & 7.12 (0.23) & 7.05 (0.23) & 7.47 (0.23) & 72 & 96 & 95 & 99 \\
-2 & 0.9 & 13.60 (0.35) & 13.96 (0.34) & 14.07 (0.34) & 14.53 (0.33) & 94 & 97 & 98 & 99 \\
+0.1 & 0.3 & $-$0.03 (0.01) & $-$0.01 (0.01) & $-$0.01 (0.01) & 0.05 (0.01) & $-$32 & $-$10 & $-$10 & 64 \\
+0.1 & 0.5 & $-$0.02 (0.01) & 0.01 (0.01) & 0.01 (0.01) & 0.07 (0.01) & $-$9 & 17 & 17 & 77 \\
+0.1 & 0.7 & 0.06 (0.01) & 0.08 (0.01) & 0.08 (0.01) & 0.17 (0.01) & 36 & 46 & 47 & 90 \\
+0.1 & 0.9 & 0.30 (0.02) & 0.26 (0.02) & 0.26 (0.02) & 0.37 (0.02) & 77 & 69 & 69 & 99 \\
+0.25 & 0.3 & $-$0.03 (0.01) & 0.04 (0.01) & 0.04 (0.01) & 0.10 (0.01) & $-$15 & 29 & 30 & 77 \\
+0.25 & 0.5 & 0.05 (0.02) & 0.16 (0.02) & 0.16 (0.02) & 0.25 (0.02) & 25 & 68 & 68 & 89 \\
+0.25 & 0.7 & 0.37 (0.03) & 0.48 (0.03) & 0.49 (0.03) & 0.62 (0.03) & 63 & 80 & 80 & 99 \\
+0.25 & 0.9 & 1.37 (0.05) & 1.37 (0.05) & 1.37 (0.05) & 1.51 (0.05) & 92 & 91 & 91 & 100 \\
+0.5 & 0.3 & 0.02 (0.02) & 0.20 (0.02) & 0.20 (0.02) & 0.28 (0.02) & 8 & 70 & 71 & 88 \\
+0.5 & 0.5 & 0.28 (0.03) & 0.60 (0.03) & 0.60 (0.03) & 0.71 (0.03) & 39 & 86 & 86 & 97 \\
+0.5 & 0.7 & 1.03 (0.06) & 1.41 (0.05) & 1.41 (0.05) & 1.53 (0.05) & 69 & 92 & 92 & 100 \\
+0.5 & 0.9 & 3.63 (0.10) & 3.69 (0.09) & 3.69 (0.09) & 3.89 (0.09) & 94 & 95 & 95 & 100 \\
+1 & 0.3 & 0.12 (0.03) & 0.46 (0.03) & 0.47 (0.03) & 0.56 (0.03) & 21 & 85 & 86 & 93 \\
+1 & 0.5 & 0.63 (0.05) & 1.43 (0.06) & 1.44 (0.06) & 1.55 (0.06) & 45 & 92 & 92 & 98 \\
+1 & 0.7 & 2.63 (0.10) & 3.49 (0.10) & 3.50 (0.10) & 3.65 (0.10) & 71 & 96 & 96 & 100 \\
+1 & 0.9 & 7.78 (0.16) & 7.92 (0.15) & 7.95 (0.15) & 8.23 (0.15) & 95 & 97 & 97 & 100 \\
+2 & 0.3 & 0.21 (0.04) & 0.94 (0.06) & 0.95 (0.05) & 1.06 (0.06) & 22 & 89 & 90 & 93 \\
+2 & 0.5 & 1.57 (0.09) & 3.21 (0.12) & 3.23 (0.12) & 3.34 (0.12) & 49 & 96 & 97 & 98 \\
+2 & 0.7 & 5.33 (0.18) & 7.11 (0.20) & 7.15 (0.19) & 7.34 (0.19) & 72 & 97 & 97 & 99 \\
+2 & 0.9 & 14.53 (0.31) & 15.17 (0.30) & 15.25 (0.30) & 15.64 (0.31) & 94 & 97 & 97 & 100 \\
 %END tab_predB
 \bottomrule
 \end{tabular*}
@@ -596,17 +590,17 @@ $v$ & $r(1)$ & Static & S1 & S2 & OP & Static & S1 & S2 & naive (\%) \\
 $v$ & $r(1)$ & Static & S1 & S1 lag & S1 equal & S2 & NP & Static & S1 & NP \\
 \midrule
 %BEGIN tab_variants
-0.1 & 0.7 & 32 & 43 & 39 & 37 & 43 & $-$44 & 0.04 & 0.04 & $-$0.05 \\
-0.25 & 0.7 & 63 & 80 & 78 & 77 & 80 & 56 & 0.31 & 0.36 & 0.24 \\
-0.5 & 0.7 & 71 & 92 & 90 & 90 & 92 & 81 & 1.01 & 1.21 & 1.09 \\
-1 & 0.7 & 73 & 95 & 92 & 94 & 95 & 88 & 2.80 & 3.24 & 1.96 \\
-2 & 0.7 & 72 & 96 & 88 & 95 & 95 & $<-100$ & 6.04 & 6.86 & $-$21.84 \\
-0.1 & 0.9 & 76 & 67 & 68 & 59 & 68 & 28 & 0.22 & 0.19 & 0.10 \\
-0.25 & 0.9 & 92 & 91 & 90 & 88 & 91 & 78 & 1.07 & 1.05 & 0.91 \\
-0.5 & 0.9 & 94 & 95 & 94 & 94 & 95 & 87 & 2.81 & 2.82 & 2.66 \\
-1 & 0.9 & 95 & 97 & 94 & 95 & 97 & 80 & 6.81 & 6.79 & $-$17.63 \\
-2 & 0.9 & 94 & 97 & 92 & 96 & 98 & 5 & 12.55 & 12.35 & $-$79.89 \\
-\multicolumn{2}{c}{hetero.} & 58 & 98 & 102 & 75 & 98 & 95 & 1.18 & 1.47 & $-$1.52 \\
+0.1 & 0.7 & 36 & 46 & 42 & 39 & 47 & $-$42 & 0.05 & 0.06 & $-$0.27 \\
+0.25 & 0.7 & 63 & 80 & 78 & 75 & 80 & 58 & 0.31 & 0.38 & 0.28 \\
+0.5 & 0.7 & 69 & 92 & 91 & 90 & 92 & 81 & 1.02 & 1.24 & 1.11 \\
+1 & 0.7 & 71 & 96 & 93 & 95 & 96 & 89 & 2.73 & 3.20 & 1.58 \\
+2 & 0.7 & 72 & 97 & 90 & 96 & 97 & $<-100$ & 6.00 & 6.73 & $-$49.86 \\
+0.1 & 0.9 & 77 & 69 & 71 & 62 & 69 & 27 & 0.23 & 0.20 & 0.11 \\
+0.25 & 0.9 & 92 & 91 & 90 & 87 & 91 & 76 & 1.10 & 1.07 & 0.83 \\
+0.5 & 0.9 & 94 & 95 & 94 & 94 & 95 & 88 & 2.95 & 2.94 & 2.77 \\
+1 & 0.9 & 95 & 97 & 95 & 96 & 97 & 90 & 6.73 & 6.68 & 3.56 \\
+2 & 0.9 & 94 & 97 & 93 & 95 & 97 & 6 & 12.79 & 12.65 & $-$103.71 \\
+\multicolumn{2}{c}{hetero.} & 71 & 96 & 95 & 83 & 96 & 72 & 1.20 & 1.47 & $-$3.16 \\
 %END tab_variants
 \bottomrule
 \end{tabular*}
@@ -625,7 +619,7 @@ This paper develops evolutionary credibility for Tweedie claim costs within a GL
 %=================================================================
 \vspace{6pt}
 
-\authorcontributions{[To be completed by the authors.]}
+\authorcontributions{Conceptualization, H.J.; methodology, N.K. and H.J.; software, N.K. and H.J.; validation, H.J.; formal analysis, N.K. and H.J.; investigation, N.K.; data curation, N.K. and H.J.; writing---original draft preparation, N.K. and H.J.; writing---review and editing, H.J.; supervision, H.J.; project administration, H.J.; funding acquisition, H.J. All authors have read and agreed to the published version of the manuscript.}
 
 \funding{Both authors were supported by NSERC Discovery Grant (RGPIN-2021-02622). }
 
@@ -693,7 +687,7 @@ Differences in out-of-sample MSE between premiums therefore equal differences in
 
 % \section{Computational Details}\label{app:computation}
 
-% Tweedie variates are generated from the compound Poisson--gamma representation: $N\sim\mathrm{Poisson}(\mu^{2-p}/\{\phi(2-p)\})$, and given $N$, $Z\sim\mathrm{Gamma}(N(2-p)/(p-1),\ \phi(p-1)\mu^{p-1})$, with $Z=0$ if $N=0$. Stage 1 uses Fisher scoring for the Tweedie quasi-score. Stage 2 starts from equal weights and recomputes the precision weights three times from $(\hat\gamma(0),\hat a)$, floored at $0.02$. $G_\beta$ is obtained by central differences with step $10^{-5}$ and the weights held fixed. The minimum-distance problems \eqref{eq:md} are solved by BFGS from three starting values derived from the NP estimates. The Proposition~\ref{prop:kalman} recursion agrees with the direct solve of \eqref{eq:premium} to $10^{-11}$, and the simulated MSE of the oracle-parameter premium agrees with \eqref{eq:exactmse} within Monte Carlo error. The code is organized as \texttt{tweedie\_gmm.py} (estimator, tests and premiums), \texttt{sim.py} (simulation design), \texttt{test\_core.py} (unit tests) and \texttt{make\_tables.py} (tables and figures).
+% Tweedie variates are generated from the compound Poisson--gamma representation: $N\sim\mathrm{Poisson}(\mu^{2-p}/\{\phi(2-p)\})$, and given $N$, $Z\sim\mathrm{Gamma}(N(2-p)/(p-1),\ \phi(p-1)\mu^{p-1})$, with $Z=0$ if $N=0$. Stage 1 uses Fisher scoring for the Tweedie quasi-score. Stage 2 starts from equal weights and recomputes the precision weights three times from $(\hat\gamma(0),\hat a)$, floored at $0.02$. $G_\beta$ is obtained by central differences with step $10^{-5}$ and the weights held fixed. The minimum-distance problems \eqref{eq:md} are solved by box-constrained L-BFGS-B from three starting values derived from the NP estimates. The Proposition~\ref{prop:kalman} recursion agrees with the direct solve of \eqref{eq:premium} to $10^{-11}$, and the simulated MSE of the oracle-parameter premium agrees with \eqref{eq:exactmse} within Monte Carlo error. The code is organized as \texttt{tweedie\_gmm.R} (estimator, tests and premiums), \texttt{sim.R} (simulation design), \texttt{test\_core.R} (unit tests) and \texttt{make\_tables.R} (tables and figures).
 
 %=================================================================
 \begin{adjustwidth}{-\extralength}{0cm}

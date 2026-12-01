@@ -1,4 +1,4 @@
-# Simulation code for `main_ver3.tex`
+# Simulation code for `main.tex`
 
 R (version 4.3 or later), base packages only (`stats`, `graphics`, `parallel`).
 

@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{natbib}
+\usepackage{bbm}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+%\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\colorlet{LightRubineRed}{RubineRed!70!}
+\definecolor{BlueLUH}{cmyk}{1.0,0.7,0,0}
+\colorlet{DarkGreen}{green!50!black!100!white}
+
+\newcommand{\azure}[1]{{\color{azure}#1}}
+\newcommand{\purple}[1]{\textcolor{purple}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{setspace}
+\usepackage{bm}
+\onehalfspacing
+\definecolor{azure}{rgb}{0, 0.4, 0.8}
+\definecolor{crimson}{rgb}{0.8, 0.4, 0}
+\usepackage{multirow}
+\usepackage[]{natbib}
+%\bibliographystyle{apalike}
+
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,
+            pdfborder={0 0 0},
+            breaklinks=true}
+\urlstyle{same}  % don't use monospace font for urls
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\IfFileExists{parskip.sty}{%
+\usepackage{parskip}
+}{% else
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+%%% Use protect on footnotes to avoid problems with footnotes in titles
+\let\rmarkdownfootnote\footnote%
+\def\footnote{\protect\rmarkdownfootnote}
+
+%%% Change title format to be more compact
+\usepackage{titling}
+
+% Create subtitle command for use in maketitle
+\providecommand{\subtitle}[1]{
+  \posttitle{
+    \begin{center}\large#1\end{center}
+    }
+}
+
+\setlength{\droptitle}{-3em}
+
+  \title{Response to the comments on ``Tweedie Evolutionary Credibility with Autoregressive Latent Risk'' - Reviewer 1}
+    \pretitle{\vspace{\droptitle}\centering\Large}
+  \posttitle{\par}
+    \author{}
+    \preauthor{}\postauthor{}
+    \date{}
+    \predate{}\postdate{}
+
+\begin{document}
+\maketitle
+
+We thank the reviewer for the careful reading of our manuscript and for the insightful comments and suggestions, which helped us greatly to improve the paper. In what follows, we explain how each comment has been addressed. Our responses are in \azure{blue}, and in the main text of the paper, changes are highlighted in \purple{purple}. Section, table and proposition numbers refer to the revised manuscript.
+
+{\large\textbf{Comments}:}
+
+\begin{enumerate}
+
+\item \textbf{Regularity conditions (Lines 307--317).} Please provide a more complete statement of the regularity conditions for Proposition 2, particularly those concerning the identification of the regression parameters and the nonsingularity of the relevant matrices. The authors may also wish to clarify the use of normally distributed covariates in the simulations, given that bounded covariates are assumed in the proposition.
+
+\azure{Thank you for this comment. We have rewritten the statement of the asymptotic result in Section 3.3. The regularity conditions are now collected in a separate Assumption 2, to which the result refers. (The result is Proposition 3 in the revised numbering, because a new Proposition 2 on the identification of the forecast-lag covariance now precedes it.) The conditions are: (R1) the second-moment matrix of the covariates, $E[\sum_t x_{it}x_{it}^\top]$, is positive definite; (R2) $E[\theta_{it}^4]<\infty$ and $E[\exp(c\|x_{it}\|)]<\infty$ for every $c>0$; (R3) the preliminary estimates in the precision weights converge to positive constants; (R4) the limit $A$ of the Jacobian of the moment conditions is nonsingular; and (R5) the covariance matrix $\Omega$ of the stage-1-corrected moment contributions is positive definite.}
+
+\azure{Regarding the identification of the regression parameters, we now note that for the log link and $1<p<2$ the Tweedie quasi-log-likelihood is strictly concave in the linear predictor. Under (R1), $\beta_0$ is therefore the unique root of the expected quasi-score and the expected Hessian $S$ is nonsingular, without a compact parameter space. Regarding the other matrices, we show that (R4) holds if and only if $\mu_{it}^{p-2}$ is not almost surely constant (and, in unbalanced panels, every lag is observed with positive probability); it fails for an intercept-only GLM, in which the latent variance and the nugget constant cannot be separated. The sketch of the proof has been revised accordingly.}
+
+\azure{Regarding the covariates, the reviewer is right that boundedness was inconsistent with the simulation design. Boundedness is stronger than necessary, and we have replaced it by the moment condition (R2), which holds for bounded covariates and for the Gaussian covariates used in the simulations. This is now stated after Assumption 2 and in the description of the design in Section 4.1.}
+
+\item \textbf{Interpretation of the Wald tests (Lines 323--332).} The equality of positive-lag autocovariances does not necessarily imply that the latent risk factor is constant over time. Similarly, zero autocovariances do not generally imply independence. The interpretation of these two Wald tests should be stated more precisely.
+
+\azure{We agree with both points and have revised Section 3.4 accordingly. First, the tests are now named after the restrictions that they actually test: ``flat positive-lag covariances'' ($H_0^{\mathrm{flat}}:\gamma(1)=\dots=\gamma(T-1)$) and ``no serial covariance at the observed lags'' ($H_0^{0}:\gamma(1)=\dots=\gamma(T-1)=0$). Second, a new paragraph, ``What the tests can support'', states that $H_0^{\mathrm{flat}}$ is weaker than a time-constant latent factor. It also holds under a permanent-plus-transitory structure $\theta_{it}=1+U_i+V_{it}$, for which all positive-lag covariances are equal although the risk changes from year to year. Non-rejection therefore supports equal treatment of past years relative to one another, not a static latent factor. Third, we have added a Wald test of the full static null $H_0^{\mathrm{static}}:\gamma(0)=\gamma(1)=\dots=\gamma(T-1)$, which is the appropriate test of a time-constant factor. Fourth, the same paragraph states that non-rejection of $H_0^{0}$ establishes zero covariances at lags $1,\dots,T-1$ only. It establishes neither independence nor $\gamma(T)=0$: by the new Proposition 2, the identified set for $\gamma(T)$ under $H_0^{0}$ is $[-\gamma(0),\gamma(0)]$.}
+
+\azure{The permanent-plus-transitory structure is also included as a simulation design in Study C (Section 4.4, Table 8). There the flat null is true and the static null is false; the flat test rejects in 8\% of replications and the full static test in 11\%, and we discuss the practical consequences of the low power of the latter. Finally, for consistency with the reviewer's second point, we now write ``serially uncorrelated'' instead of ``independence'' wherever only $\gamma(\ell)=0$ for $\ell\ge1$ is meant (Section 2.2, Corollary 1(i) and structure S0).}
+
+\item \textbf{Empirical Type I error rates (Lines 358--364; Table 5).} The simulation study mainly examines the rejection rates under alternative hypotheses. It would be useful to include a few additional scenarios under the corresponding null hypotheses to assess the empirical Type I error rates of the proposed Wald tests. Some numerical results for the Hansen specification test would also be helpful.
+
+\azure{Thank you for this suggestion. We have added null designs to the simulation study (Study C, Section 4.4, Table 8). Under a static latent factor (three values of the latent variance), the flat and the static null hypotheses are true; at the nominal 5\% level the tests reject in 6--8\% and 7--11\% of replications. Under serially independent latent risk, the flat null and the null of no serial covariance are true; the tests reject in 5--8\% and 7--13\% of replications. Table 8 also reports the rejection rates of the Hansen $J$ tests of the three parametric structures in every design. The $J$ test of the exchangeable structure rejects in 7--11\% of replications in the static designs, where that structure is correctly specified, and the $J$ test of the log-normal AR(1) structure rejects in 5--11\% (median 7.5\%) across the twenty cells of the main grid, where it is correctly specified.}
+
+\azure{The tests are thus close to their nominal size when the latent variance is moderate and moderately oversized when it is large, which has the same cause as the undercoverage discussed in our response to the next comment. We state this in Section 4.4 and in the new paragraph ``Reliable operating range'' in Section 6. Table 8 also shows that the $J$ test of the AR(1) structure has little power against two dependence structures outside the AR(1) family (12\% and 7\%), which we report as a limitation; the premium itself is robust to these departures. We also note in Section 4.4 that in the static and independent designs the AR(1) structures hold only on the boundary of their parameter space, so that the rejection rates of their $J$ tests in those designs (9--17\%) are not sizes.}
+
+\item \textbf{Coverage probabilities (Lines 412--418; Table 5).} Several empirical coverage probabilities are noticeably below the nominal level of 95\%. Although this limitation is acknowledged, a brief discussion of possible improvements, such as bootstrap-based confidence intervals, would be useful.
+
+\azure{We agree, and we have implemented the reviewer's suggestion. A new paragraph in Section 3.3, ``Scope of the asymptotic approximation'', explains the two sources of the undercoverage: weak identification near the edges of the parameter space (a small latent variance or a persistence parameter close to one), and the heavy tail of the squared residuals. It also introduces a policyholder-level bootstrap percentile interval: each draw resamples policyholders with replacement, recomputes the moment estimates from the resampled stage-1-corrected contributions and refits the structure.}
+
+\azure{Table 5 now reports the coverage of the bootstrap intervals (299 draws) next to that of the Wald intervals. The bootstrap removes most of the undercoverage in the weak-signal cells: for the latent variance $v$, coverage is 92--94\% at $v=0.1$ (Wald: 81--88\%) and 90--95\% for $0.25\le v\le1$; for the lag-1 correlation it is 88--94\% for $0.25\le v\le1$. It does not cure the undercoverage in the heavy-tailed cells ($v=2$, 80--88\%), because a few extreme squared residuals drive both the estimate and its resampling distribution. We therefore recommend bootstrap intervals, state the range in which interval estimates are reliable (Section 6, ``Reliable operating range''), and mention robust (trimmed or median-based) moment conditions as a possible remedy for the heavy-tailed case in the limitations.}
+
+\item \textbf{Nonparametric covariance estimation (Lines 275--276, 464--468).} Please clarify whether the nonparametric covariance estimates and the proposed extrapolation rule guarantee positive semidefiniteness. If not, the potential consequences for premium prediction and possible remedies should be briefly discussed.
+
+\azure{Thank you for raising this point. Neither the nonparametric estimates nor the extrapolation rule guarantees positive semidefiniteness, and the original text did not say so. The revised manuscript addresses this in three places. (i) A new Proposition 2 (Section 3.1) characterizes the interval of values of $\gamma(T)$ for which $\gamma(0),\dots,\gamma(T)$ is a valid autocovariance sequence. (ii) The description of the nonparametric premium in Section 3.2 now states, with a numerical example, that the geometric extrapolation can leave this interval even when the matrix of observed-lag covariances is valid; the extrapolated value is therefore projected onto the estimated interval, which keeps the extended covariance matrix positive semidefinite. (iii) If the estimated matrix of observed-lag covariances is itself not positive definite, which happens when the noisy estimate of $\gamma(0)$ is too small relative to the lag covariances, $\hat\gamma(0)$ is raised until the smallest eigenvalue equals 5\% of $\hat\gamma(0)$. This repair shrinks the credibility weights toward the naive premium.}
+
+\azure{The consequences for prediction are reported in Section 4.3 and Table 7. A repair was needed in 23--61\% of the replications. Even after the repair, the weights of the nonparametric premium need not be positive, and it occasionally produces extreme or nonpositive premiums (up to 148 out of $10^6$ in a cell), which harms its deviance when the latent variance is large. We therefore recommend the nonparametric estimates for testing and diagnostics and a parametric structure for pricing; for the AR(1) structure, positive weights and a positive premium are guaranteed by Proposition 1.}
+
+\item \textbf{Estimation of the Tweedie power parameter (Lines 334--338).} Please clarify whether the asymptotic results assume that the power parameter ($p$) is known. A brief discussion of how estimating ($p$) may affect the proposed inference procedures would improve the presentation.
+
+\azure{Yes, the asymptotic results treat $p$ as known. This is now stated explicitly in Assumption 2 and in the paragraph ``Scope of the asymptotic approximation'' in Section 3.3. The case of an estimated $p$ is treated in the new Remark 2. The power parameter enters only the diagonal moments, through $\mu_{it}^{p-2}$, while the lag moments do not depend on it. With one additional instrument, the regression parameters, the second-moment parameters and $p$ form a just-identified system, whose sandwich covariance propagates the uncertainty of $\hat p$ into every fitted structure; the remark also gives the identification conditions.}
+
+\azure{Section 3.5 (``Choice of $p$'') discusses the profile likelihood estimator, explains why it is biased toward 2 when the latent variance is positive, and recommends a policyholder-level bootstrap of the whole procedure with $p$ re-estimated in every draw. A new simulation (Section 4.4, Table 10) shows that the profile likelihood estimate is precise (medians 1.25, 1.53 and 1.81 for $p=1.2$, $1.5$ and $1.8$), that the moment estimate is practically uninformative in samples of this size, and that the premium computed with $\hat p$ captures essentially the same share of the attainable gain as with the true $p$. It also shows that understating $p$ is costly, whereas overstating it is nearly harmless.}
+
+\item \textbf{Unbalanced panels (Lines 342--344).} The statement that entry, exit, and gaps require no special treatment may need some qualification. Please clarify the assumptions on the observation mechanism under which the proposed moment conditions remain valid.
+
+\azure{We agree that the statement needed qualification. Section 3.5 now states that the formulas carry over to unbalanced panels when observation is non-informative: whether a policy is observed in a given year may depend on the covariates but not, given the covariates, on the latent path or on the claims. We point out that claim-related lapse or non-renewal violates this condition, and that rating factors which are updated in response to past claims, such as no-claim discounts, must be excluded from the covariates for a related reason.}
+
+\azure{Study C contains two new designs (Section 4.4, Table 9). In the first, policies enter late and have partial-year exposure; observation is non-informative, and the premium remains useful although the estimates are noisier. In the second, the lapse probability depends on claims (5\% per year, 20\% after a claim), so that the moment conditions hold only approximately. The effect is modest in this design: the AR(1) premium captures 87\% of the attainable gain, against 92\% without lapse, and the estimates are slightly biased (medians 0.49 and 0.65 for true values 0.5 and 0.7). We caution that a stronger link between claims and lapse would produce larger biases and that the non-informativeness of observation should be assessed in applications.}
+
+\item \textbf{Supplementary materials and reproducibility (Lines 507--508).} Although the authors provide a GitHub link to the simulation code, no supplementary files accompany the submitted manuscript. I recommend providing the complete R code as supplementary material, together with a brief README file describing the required packages, simulation settings, random seeds, and instructions for reproducing all tables and figures. This would facilitate the review process and improve the reproducibility of the numerical results.
+
+\azure{Thank you for this recommendation. The complete R code is now submitted as supplementary material (File S1), together with a README file. The README lists the software requirements (R version 4.3 or later; base packages only), the purpose of each script, the simulation settings, the random seeds, and the commands that reproduce every table and figure, with the approximate running time. The seeds are fixed for each design cell, so the results do not depend on the number of cores. A Supplementary Materials statement has been added to the manuscript, and the same material remains available in the GitHub repository cited in the Data Availability Statement.}
+
+\end{enumerate}
+
+\end{document}

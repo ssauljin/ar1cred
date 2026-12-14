@@ -1,0 +1,19 @@
+The manuscript develops an evolutionary credibility framework for Tweedie claim costs with autoregressive latent risk. The theoretical derivations are generally clear, and the proposed estimation procedure is supported by a reasonably comprehensive simulation study. The positivity of the credibility weights and the bound on the premium discount are particularly useful from a practical perspective. Overall, the manuscript is well organized and suitable for publication after the following issues are addressed.
+
+1. Regularity conditions (Lines 307–317). Please provide a more complete statement of the regularity conditions for Proposition 2, particularly those concerning the identification of the regression parameters and the nonsingularity of the relevant matrices. The authors may also wish to clarify the use of normally distributed covariates in the simulations, given that bounded covariates are assumed in the proposition.
+
+2. Interpretation of the Wald tests (Lines 323–332). The equality of positive-lag autocovariances does not necessarily imply that the latent risk factor is constant over time. Similarly, zero autocovariances do not generally imply independence. The interpretation of these two Wald tests should be stated more precisely.
+
+3. Empirical Type I error rates (Lines 358–364; Table 5). The simulation study mainly examines the rejection rates under alternative hypotheses. It would be useful to include a few additional scenarios under the corresponding null hypotheses to assess the empirical Type I error rates of the proposed Wald tests. Some numerical results for the Hansen specification test would also be helpful.
+
+4. Coverage probabilities (Lines 412–418; Table 5). Several empirical coverage probabilities are noticeably below the nominal level of 95%. Although this limitation is acknowledged, a brief discussion of possible improvements, such as bootstrap-based confidence intervals, would be useful.
+
+5. Nonparametric covariance estimation (Lines 275–276, 464–468). Please clarify whether the nonparametric covariance estimates and the proposed extrapolation rule guarantee positive semidefiniteness. If not, the potential consequences for premium prediction and possible remedies should be briefly discussed.
+
+6. Estimation of the Tweedie power parameter (Lines 334–338). Please clarify whether the asymptotic results assume that the power parameter (p) is known. A brief discussion of how estimating (p) may affect the proposed inference procedures would improve the presentation.
+
+7. Unbalanced panels (Lines 342–344). The statement that entry, exit, and gaps require no special treatment may need some qualification. Please clarify the assumptions on the observation mechanism under which the proposed moment conditions remain valid.
+
+8. Supplementary materials and reproducibility (Lines 507–508). Although the authors provide a GitHub link to the simulation code, no supplementary files accompany the submitted manuscript. I recommend providing the complete R code as supplementary material, together with a brief README file describing the required packages, simulation settings, random seeds, and instructions for reproducing all tables and figures. This would facilitate the review process and improve the reproducibility of the numerical results.
+
+Overall, I recommend minor revision.

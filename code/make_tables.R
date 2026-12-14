@@ -198,7 +198,7 @@ if (have("lgpif")) {
   for (k in c("uncapped", "cap250")) {
     A <- L[[k]]; se <- sqrt(diag(A$V)); B <- A$boot
     rows <- c(rows, sprintf("\\multicolumn{5}{l}{\\emph{%s}} \\\\", if (k == "uncapped") "Uncapped losses" else "Losses capped at \\$250{,}000"))
-    rows <- c(rows, row("$\\hat p$ (profile)", f(A$p_hat, 3), ci(B[, "p"], 3), "", ""))
+    rows <- c(rows, row("$\\hat p$ (profile)", f(A$p_hat, 3), "", "", ci(B[, "p"], 3)))
     rows <- c(rows, row("NP: $\\hat\\gamma(0)$, $\\hat a$", sprintf("%s (%s)", f(A$eta[1]), f(se[1])),
                         sprintf("%s (%s)", f(A$eta[2], 1), f(se[2], 1)), "", ""))
     rows <- c(rows, row("NP: $\\hat\\gamma(1)$, $\\hat\\gamma(2)$, $\\hat\\gamma(3)$",

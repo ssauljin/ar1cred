@@ -214,7 +214,8 @@ if (have("lgpif")) {
       E <- L[[k]]$eval
       cells <- c(cells, f(100 * (E["naive", "mse"] - E[m, "mse"]) / E["naive", "mse"]),
                  f(100 * (E["naive", "dev"] - E[m, "dev"]) / E["naive", "dev"]),
-                 if (m == "naive") "---" else f(E[m, "gini"], 3))
+                 if (m == "naive" || abs(E[m, "mse"] - E["naive", "mse"]) < 1e-8 * E["naive", "mse"]) "---"
+                 else f(E[m, "gini"], 3))
     }
     rows <- c(rows, row(labs[[m]], paste(cells, collapse = " & ")))
   }

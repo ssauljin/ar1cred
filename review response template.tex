@@ -1,0 +1,185 @@
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{natbib}
+\usepackage{bbm}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+%\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\colorlet{LightRubineRed}{RubineRed!70!}
+\definecolor{BlueLUH}{cmyk}{1.0,0.7,0,0}
+\colorlet{DarkGreen}{green!50!black!100!white}
+
+\newcommand{\azure}[1]{{\color{azure}#1}}
+\newcommand{\purple}[1]{\textcolor{purple}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{setspace}
+\usepackage{bm}
+\onehalfspacing
+\definecolor{azure}{rgb}{0, 0.4, 0.8}
+\definecolor{crimson}{rgb}{0.8, 0.4, 0}
+\usepackage{multirow}
+\usepackage[]{natbib}
+%\bibliographystyle{apalike}
+
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,
+            pdfborder={0 0 0},
+            breaklinks=true}
+\urlstyle{same}  % don't use monospace font for urls
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\IfFileExists{parskip.sty}{%
+\usepackage{parskip}
+}{% else
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+%%% Use protect on footnotes to avoid problems with footnotes in titles
+\let\rmarkdownfootnote\footnote%
+\def\footnote{\protect\rmarkdownfootnote}
+
+%%% Change title format to be more compact
+\usepackage{titling}
+
+% Create subtitle command for use in maketitle
+\providecommand{\subtitle}[1]{
+  \posttitle{
+    \begin{center}\large#1\end{center}
+    }
+}
+
+\setlength{\droptitle}{-3em}
+
+  \title{Response to the comments on ``Mass Imputation for Driver Telematics'' (IME-D-26-00516) - Reviewer 1}
+    \pretitle{\vspace{\droptitle}\centering\Large}
+  \posttitle{\par}
+    \author{}
+    \preauthor{}\postauthor{}
+    \date{}
+    \predate{}\postdate{}
+
+\begin{document}
+\maketitle
+
+
+
+We thank your insightful comments and suggestions that helped us greatly improve this revised version of the paper. In what follows, we summarize how these comments or suggestions have been addressed and hope we made satisfactory changes. Our responses are in \azure{blue}. Because the paper was restructured and most of its text is new, the changes are not highlighted in the manuscript. Section, equation, table and page numbers below refer to the revised manuscript. To keep the main text to 30 pages, the formal assumptions, the detailed theoretical results and the proofs and the computational details are given in Appendices A and B, and further details of the simulation study and additional tables in a separate Supplementary Material, to which several of the responses below refer.
+
+{Before responding point by point, we would like to say that we agree with the central criticism of the report. The first version did not present Peiris et al. (2024) as its direct predecessor, did not compare the new estimator with the earlier one, and did not contain theoretical results of its own. The paper has been restructured around exactly the four possibilities listed at the end of the report: (i) original theoretical results on double robustness and efficiency (new Section 3 and Appendix B); (ii) a direct comparison with the estimator of Peiris et al. (2024) under the same design, including an ablation analysis (Sections 4.2--4.4); (iii) misspecification and non-ignorable participation scenarios (Sections 4.3, 4.5 and 4.7); and, regarding (iv), an explicit statement of the limitation that the empirical illustration uses synthetic data. We also report plainly a finding that confirms the reviewer's reading of the first version: under the simulation design of Peiris et al. (2024) the two estimators are practically equivalent. The revised paper explains why, and shows where they differ.}
+
+{\large\textbf{Comments}:}
+
+\begin{itemize}
+
+\item \emph{The problem is relevant, but the manuscript is essentially a reformulation of Peiris et al. (2024, ASTIN Bulletin 54(2), 263--279), by the same authors. The manuscript does not present that article as its direct predecessor; it is cited only in the introduction in relation to selection bias. The following elements coincide with that earlier work: problem and data structure; missingness assumption; estimator (a weighted Poisson score equation on the small sample, with weights calibrated to population totals using functions related to the Poisson score); variance estimation; simulation design; selection mechanisms; empirical analysis; main conclusions.}
+
+\azure{We agree, and we apologize for the inadequate positioning of the first version. The revised manuscript presents Peiris et al. (2024) as the direct predecessor in three places.
+
+\begin{itemize}
+\item \textbf{Introduction} (page 2, paragraph beginning ``The direct predecessor of the present paper\ldots''): we state that the earlier paper considered the same data structure and the same missing-at-random assumption, describe its estimator, and state its limitation.
+\item \textbf{Section 2.1} now restates the estimator of Peiris et al. (2024) in the notation of the present paper, equations (3)--(5): weights $\omega_i^{\mathrm{FB}}=1+\exp(\varphi^\top b_i)$ with the fixed basis $b_i=(x_{i1}^\top, y_ix_{i1}^\top)^\top$, calibrated to the portfolio totals of $b_i$. We identify two limitations. (L1) The basis is fixed in advance and cannot use the observed telematics scores, so the efficiency condition of that paper (its condition (3.5), that the conditional mean of the score lies in the span of the basis) holds only in special cases. (L2) The functional form of the weights is the inverse of a logistic participation model whose regressors are the basis functions, so the participation model and the calibration variables cannot be chosen separately. When neither the span condition nor the implied logistic model holds, the estimator is inconsistent. We also point out, in the Introduction, that the concluding section of Peiris et al. (2024) itself named ``a doubly robust calibration approach that only requires either the basis function of the outcome variable or the propensity score to be correctly specified'' as future work. The present paper is that extension.
+\item \textbf{New Proposition B.2} (Appendix B; summarized in Section 3 and Table 1) characterizes the earlier estimator within the same theoretical framework as the new one: it gives the conditions under which it is consistent, its asymptotic variance, and the reason why the span condition fails when the safety score is not linearly related to the rating variables.
+\end{itemize}
+
+The elements listed by the reviewer do coincide, and in the revision they coincide deliberately: the data structure, the missing-at-random assumption, the simulation design and the three selection mechanisms of Peiris et al. (2024) are retained so that the two estimators can be compared under identical conditions (Section 4.2), and the design is then extended in the directions in which the theory predicts differences. What differs is (a) the calibration variable, which is learned from the telematics sample instead of fixed in advance; (b) the separate participation model, which enters through a single debiasing constraint; and (c) the theoretical analysis of the resulting estimator, summarized in the next responses. The revised abstract, the list of contributions at the end of the Introduction, and the Conclusion now state the relationship between the two papers explicitly.}
+
+\item \emph{The novelties relative to the 2024 work are three, and in my view none of them constitutes a sufficient contribution. 1. Machine learning imputation. The calibration variables are built by imputing the telematics score with GLM, GAM, or random forest models instead of using fixed basis functions. Calibrating on score or influence functions computed with an imputed covariate is a well-established technique in two-phase designs (Breslow et al., 2009; Lumley, Shaw, and Dai, 2011; Wang, 2023). Moreover, the authors' own results show that the choice of imputation model has almost no effect.}
+
+\azure{We thank the reviewer for these references, which should have been cited. They are now discussed in the Introduction, together with Han, Shaw and Lumley (2021); the reference ``Wang (2023)'' is cited in its published form (Wang, 2025, \emph{Biometrics}). We agree that the device of calibrating on a score evaluated at an imputed covariate is not new, and the revised manuscript says so (``Neither ingredient is new'', Introduction). The setting and the questions do differ, however, and the new results concern precisely these differences.
+
+\begin{itemize}
+\item In two-phase designs the second-phase sample is drawn by the investigator with known inclusion probabilities. Selection bias is removed by design, and calibration serves efficiency only. In a telematics program participation is voluntary, its mechanism is unknown and may depend on the claim experience. Whether the estimator remains consistent when the participation model is wrong then depends on the calibration variable. Theorem 1 shows that it does if the conditional mean of the Poisson score is spanned by the calibration variables, and Proposition B.1 shows that, for a Poisson model with infrequent claims, the imputed score reproduces the leading term of this conditional mean for \emph{any} relationship between the safety score, the rating variables and the claim count, the remainder being of the order of the squared claim frequency. To our knowledge this result, which is specific to the claim frequency setting, is new, and it explains the behaviour observed in the simulations.
+\item Theorem B.1 shows that, when the participation model is correctly specified, the estimation of the cross-fitted imputation function has no first-order effect on the estimator, for any imputation method and without any condition on its rate of convergence.
+\end{itemize}
+
+The reviewer's last observation, that the choice of imputation model had almost no effect, is correct, and the revised paper addresses it directly (Section 4.2, second point after Table 2). In the original design the conditional mean of the safety score given the traditional data is nearly linear, so the linear imputation already attains the variance bound $V_{\mathrm{opt}}$ of Corollary B.1, which is now reported in the table, and no imputation model can do better. We have therefore added a design in which the imputation model does matter (Section 4.5): when the safety score is a nonlinear function of age that differs by gender, the proposed estimator with linear imputation is hardly more efficient than the fixed-basis estimator, the additive imputation reduces the RMSEs by 3--9\%, and the random forest, the only one of the three models that captures the interaction, by 6--23\%, which brings them within 5\% of the variance bound (Table 4). We also report a case in which a flexible imputation model performs \emph{worse}: under a misspecified participation model, the random forest imputation, and to a lesser extent the additive imputation, are biased when participants with claims are scarce, because they cannot determine the dependence of the safety score on the claim count from so few observations (Sections 4.3 and 4.5). The choice of imputation model is thus neither irrelevant nor a free lunch, and the theory indicates when each situation arises.}
+
+\item \emph{2. Propensity constraint and generalized entropy calibration. This is taken directly from Kwon, Kim, and Qiu (2026). The manuscript provides no theoretical results of its own and no comparison with the 2024 method showing what this constraint adds.}
+
+\azure{The debiasing constraint is indeed due to Kwon, Kim and Qiu (2026), and the revised manuscript attributes it to them without qualification. Their paper treats survey sampling, where the design weights are known and the calibration variables are fixed auxiliary variables. In our problem the participation probability is estimated, the calibration variable depends on the regression parameter being estimated, and it involves a cross-fitted machine-learning prediction. The revised manuscript now provides theoretical results for this case. Section 3 states the double robustness of the estimator and summarizes the other results, and Appendix B gives their formal statements and all proofs:
+
+\begin{itemize}
+\item \textbf{Theorem 1 (double robustness):} the estimator is consistent if the participation model is correctly specified, or if the conditional mean score lies in the span of the calibration variables.
+\item \textbf{Theorem B.1 (asymptotic normality):} influence function and asymptotic variance under a correctly specified participation model, including the variance reduction from estimating the participation probabilities, the negligibility of the imputation step, and consistency of the stacked sandwich variance estimator.
+\item \textbf{Corollary B.1 (efficiency):} the asymptotic variance is bounded below by the optimal variance $V_{\mathrm{opt}}$ of augmented inverse-probability-weighted estimators based on the Poisson score, and attains it when both working models are correct; in that case it is at least as efficient as inverse probability weighting and as the estimator of Peiris et al. (2024).
+\item \textbf{Proposition B.1} (structure of the conditional mean score in the Poisson model) and \textbf{Proposition B.2} (properties of the 2024 estimator), discussed above.
+\item \textbf{Proposition A.1} (existence and uniqueness of the calibration weights) and \textbf{Proposition A.2} (prediction for policyholders without telematics information).
+\end{itemize}
+
+What the constraint adds is now shown both theoretically and numerically. Theoretically (Section 2.2, paragraph after equation (12)), including $g(\pi_i^{-1})$ among the calibration variables guarantees that the inverse participation probabilities belong to the family of weights over which the calibration searches; without it, consistency requires the imputed score to span the conditional mean score exactly. Numerically, the ablation analysis (Section 4.4; Table S2 of the Supplementary Material) includes the estimator ``Imputed score only'', which omits the constraint: it has a bias in the telematics coefficient even when the participation model is correctly specified ($0.013$ under age-based selection, where its RMSE is 15\% larger than that of the full estimator), and biases in the age and telematics coefficients under favorable and, more markedly, threshold selection, where the bias of the full estimator is absent or several times smaller. The comparison with the 2024 method is given in Tables 2, 3 and 4 and in Table S2 of the Supplementary Material; see the response to the last comment.}
+
+\item \emph{3. Stacked system for variance estimation. This is an immediate extension of Appendix C of Peiris et al. (2024).}
+
+\azure{We agree that stacking the estimating equations is the same device, and we do not claim it as a contribution. What the revision adds is the justification of a feature of the stacked system that is not immediate and that was also questioned by another referee: the system contains no estimating equations for the imputation function. Theorem B.1 shows that this omission is harmless when the participation model is correctly specified, and Remark B.2 states that it is \emph{not} harmless when the participation model is misspecified, in which case the imputation error enters the first-order expansion. The simulations report the coverage of the sandwich intervals in both situations (Table S1 and Table S4). Appendix A.1 also documents how the clipping of the participation probabilities enters the derivatives.}
+
+\item \emph{In addition, the manuscript omits benchmarks that the 2024 article did include, such as the full-data estimator, and compares only with a naive estimator and inverse probability weighting.}
+
+\azure{All simulation tables now include the \textbf{Full data} estimator and the \textbf{Fixed basis (2024)} estimator of Peiris et al. (2024), in addition to the Naive and Weighted estimators. We also report the asymptotic standard deviation implied by the bound $V_{\mathrm{opt}}$, an augmented inverse-probability-weighted (AIPW) estimator built from the same two working models, and, for prediction, the \textbf{Traditional} Poisson regression on the rating variables alone fitted to all policies, which was the benchmark of the 2024 paper (Table 7). The comparison with the full-data estimator turned out to be informative: under random and age-based selection the RMSE of the proposed estimator for the coefficients of the traditional rating variables is at most 15\% above that of the full-data estimator, although the score is observed for only about a fifth of the policies, whereas for the telematics coefficient it is about $2.2$ times as large, the same as for the complete-case analysis, as the theory predicts (discussion after Corollary B.1).}
+
+\item \emph{Non-ignorable selection scenarios, which would be the most relevant for telematics and which were left for future research in 2024, are not studied either.}
+
+\azure{We have added a treatment of non-ignorable participation, with the caveat that it is a sensitivity analysis and not a solution. Section 2.4, with details in Appendix A.4, extends the participation model by a term $\gamma x_{i2}$ in the unobserved safety score, with $\gamma$ a sensitivity parameter, estimates the remaining parameters by a calibration-type equation that requires the score for participants only, and yields an estimator $\hat{\bm\beta}(\gamma)$ that is consistent at the true $\gamma$. Section 4.7 studies two non-ignorable mechanisms, one depending on the safety score only and one depending on the score and the claim count (Table 6). The findings are reported without embellishment: every estimator that assumes missing at random, including the proposed one and the estimator of Peiris et al. (2024), is biased. When participation depends on the score only, the bias falls on the intercept ($0.18$--$0.19$, a baseline claim frequency overstated by 19--20\%) and leaves the telematics coefficient unaffected; when it depends on the score and on the claim count, the telematics coefficient is biased as well (the effect of the score is understated by 17--18\%). The double robustness of the proposed estimator is a property under missing at random and gives no protection here. The sensitivity-analysis estimator is unbiased at the true value of $\gamma$ in the first case and removes 81--93\% of the bias in the second, where the remainder is a finite-sample effect (it falls by more than half when the portfolio is four times as large); its variation over the grid of $\gamma$ shows which conclusions depend on the assumption (the level and the age profile of the claim frequency) and which do not (the gender relativity and, unless participation depends on score and claims simultaneously, the telematics coefficient). We also note a useful benchmark: when participation depends on the covariates of the regression (including the score) but not on the claim count, the naive complete-case estimator is consistent. Since $\gamma$ is not identified from the data, we list the identification of non-ignorable participation from additional information as an open problem in the Conclusion.}
+
+\item \emph{A new manuscript could be considered if it offers a clearly differentiated contribution. Possibilities include: original theoretical results, such as double robustness or efficiency; a direct comparison with Peiris et al. (2024) under the same design, including an ablation analysis; misspecification or non-ignorable selection scenarios that the earlier method cannot handle; real data.}
+
+\azure{We are grateful for this constructive list, which we used as the plan of the revision.
+
+\textbf{Original theoretical results.} See Section 3, which also compares the large-sample properties of the two estimators side by side (Table 1), and Appendix B: double robustness (Theorem 1), asymptotic distribution and variance estimation (Theorem B.1), efficiency (Corollary B.1), the structure of the optimal calibration variable in the Poisson model (Proposition B.1), and the characterization of the 2024 estimator (Proposition B.2).
+
+\textbf{Direct comparison under the same design, with ablation.} Section 4.2, Table 2. The result is that \emph{under the design of Peiris et al. (2024) the two estimators are practically equivalent}, and both are close to the bound $V_{\mathrm{opt}}$. We state this prominently in the abstract, the Introduction, Section 4.2 and the Conclusion, and we explain it: by Proposition B.2, the participation model implicit in the fixed basis is exactly correct under random, age-based and favorable selection as specified in that design, and the fixed basis spans the leading term of the conditional mean score because the safety score is linearly related to the rating variables. The original design therefore cannot separate the two estimators. The ablation analysis (Section 4.4; Table S2 of the Supplementary Material) compares the full estimator with versions without the debiasing constraint, without calibration (AIPW with the same working models), with one-step instead of joint calibration, and with the infeasible optimal calibration variable.
+
+\textbf{Misspecification scenarios that the earlier method cannot handle.} Section 4.3, Table 3. We consider two mechanisms that are missing at random but not logistic-linear: participation that depends on whether the policyholder has had \emph{any} claim rather than on the number of claims (``threshold''), and participation with an age-by-claim interaction and a complementary log--log link (``interaction''). Under threshold selection, inverse probability weighting and the fixed-basis estimator are severely biased (for example, the average estimate of the telematics coefficient, whose true value is $-0.5$, is $-0.65$ and $-0.68$, respectively, and the coverage of the nominal $90\%$ interval of the fixed-basis estimator for this coefficient is $0.286$), whereas the proposed estimator with linear imputation is essentially unbiased and has RMSEs within 7\% of the bound. Under interaction selection inverse probability weighting breaks down for the age effect, the fixed-basis estimator retains a moderate bias, with RMSEs 21--31\% larger than those of the proposed estimator for the intercept and the age coefficients, and the proposed estimator is again practically unbiased. Section 4.5 (Table 4) adds a design with a nonlinear score--covariate relationship, in which the proposed estimator is more efficient than the fixed-basis estimator when a flexible imputation model is used, and in which the proposed estimator with linear imputation again remains nearly unbiased under threshold selection. We also report where the proposed estimator has difficulties: with flexible imputation models under threshold selection, when participants with claims are few.
+
+\textbf{Non-ignorable selection.} Sections 2.4 and 4.7 and Appendix A.4, as described above.
+
+\textbf{Real data.} We have not been able to add a proprietary portfolio. Data sets that link telematics measurements to claims at the policy level are not publicly available, which is the reason why the synthetic data set of So et al. (2021), emulated from a real Canadian portfolio, has become the standard benchmark in this literature. We now describe the empirical section consistently as an analysis of a synthetic portfolio (Section 5), state that its participation mechanism is imposed by us, and list the absence of an application with genuine voluntary participation among the limitations in Section 5 and in the Conclusion. The analysis of this portfolio has been recomputed and now includes the fixed-basis estimator of the 2024 paper, so that the two estimators are compared on these data as well (Tables 8 and 9, and Tables S10--S13 of the Supplementary Material). Under the three participation mechanisms of that paper they perform similarly, as the theory predicts: the RMSEs of the proposed estimator are between $0.92$ and $1.00$ times those of the fixed-basis estimator over all coefficients and these mechanisms. Both recover most of the information lost by the Naive and Weighted estimators for the coefficients of the rating variables (RMSEs between $1.02$ and $1.22$ times those of the regression with the scores of all policies, for the proposed estimator), whereas the gain for the coefficient of the safety score itself is small (an RMSE reduction of 2\% to 10\% relative to the Weighted estimator, for the proposed estimator). To compare the two estimators on these data where the theory predicts a difference, we have added a fourth mechanism, the threshold selection of Section 4.3, under which the participation model implied by the fixed basis is misspecified (last columns of Tables 8 and 9 and of Tables S10--S14 of the Supplementary Material). There the fixed-basis estimator has a bias of 14\% of the reference value in the coefficient of the safety score and the proposed estimator one of 4\%, and the RMSE of the proposed estimator is smaller by a factor of $3.3$ for this coefficient and of $1.9$ for the intercept. The proposed estimator is thus not free of bias under this mechanism; the paper says so and explains why (Section 5 and Section S3 of the Supplementary Material). We believe that the contribution of the revised paper rests on the theoretical results and on the simulation evidence listed above rather than on the empirical illustration.}
+
+\end{itemize}
+
+
+
+\end{document}

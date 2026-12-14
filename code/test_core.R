@@ -43,4 +43,22 @@ for (r in 1:40) {
 }
 cat(sprintf("simulated MSE %.3f (MC se %.3f)  exact %.3f\n", mean(sims), sd(sims) / sqrt(40), mean(exs)))
 stopifnot(abs(mean(sims) - mean(exs)) < 3 * sd(sims) / sqrt(40))
+# identified set of gamma(T) (Proposition 2) and the PSD repair of the NP extension
+rng <- gamma_T_range(c(1, 0.1, 0.9))
+cat(sprintf("identified set for gamma(3) given (1, 0.1, 0.9): [%.4f, %.4f]\n", rng[1], rng[2]))
+stopifnot(abs(rng[1] + 1 / 11) < 1e-10, abs(rng[2] - 0.2888889) < 1e-6)
+ne <- np_extend(c(1, 99, 0.1, 0.9))                 # eta = (gamma0, a, gamma1, gamma2)
+stopifnot(ne$repaired, abs(ne$gam[4] - rng[2]) < 1e-10,
+          min(eigen(toeplitz(ne$gam))$values) > -1e-10)
+lp <- logar1_params(0.5, 0.7); g <- gamma_logar1(0:5, lp[1], lp[2])
+B <- solve(toeplitz(g[1:5])); mid <- -sum(B[5, 1:4] * g[2:5]) / B[5, 5]
+stopifnot(abs(mean(gamma_T_range(g[1:5])) - mid) < 1e-10)
+# Tweedie series density: total mass and mean
+for (pp in c(1.2, 1.5)) {
+  y <- seq(5e-4, 600, by = 1e-3)
+  dd <- exp(ldtweedie(y, rep(12, length(y)), 10, pp))
+  mass <- sum(dd) * 1e-3 + exp(ldtweedie(0, 12, 10, pp)); mn <- sum(y * dd) * 1e-3
+  cat(sprintf("Tweedie density p=%.1f: mass %.4f, mean %.3f\n", pp, mass, mn))
+  stopifnot(abs(mass - 1) < 1e-3, abs(mn - 12) < 1e-2)
+}
 cat("all tests passed\n")

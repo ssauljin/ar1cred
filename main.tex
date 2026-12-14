@@ -57,7 +57,7 @@ $^{2}$ \quad Department of Next Generation Smart Energy System Convergence, Gach
 
 %=================================================================
 \abstract{%
-Claim costs combine a mass at zero, a heavy right tail and serial dependence within policies. We develop evolutionary credibility for Tweedie claim costs in a GLM rating structure, where a multiplicative latent risk factor follows a second-order stationary process. For any latent autocovariance $\gamma(\ell)$, the best linear premium is the GLM premium times a closed-form credibility factor that depends only on $\gamma(\cdot)$ and a single nugget constant; the naive premium and the exact Tweedie credibility of Ohlsson and Johansson (2006) are special cases. For autoregressive latent risk, the premium has an updating-type Kalman recursion with positive weights; it is always positive, and the maximal bonus is bounded by the persistence parameter. Because every input is identified by second moments of standardized residuals, we propose a semi-parametric two-step GMM estimator that requires no distributional assumption on the latent process. The estimator comes with stage-1-corrected standard errors, a Hansen specification test and Wald tests of static versus evolutionary credibility. In simulations with estimated parameters, the feasible premium captures 80--97\% of the oracle gain whenever latent heterogeneity is non-negligible, and a fitted static premium is never materially worse than the naive premium. Interval estimates of the latent variance are less reliable when the latent signal is weak or the residuals are very heavy-tailed.}
+Claim costs combine a mass at zero, a heavy right tail and serial dependence within policies. We develop evolutionary credibility for Tweedie claim costs in a GLM rating structure, where a multiplicative latent risk factor follows a second-order stationary process. For any latent autocovariance $\gamma(\ell)$, the best linear premium is the GLM premium times a credibility factor that depends only on $\gamma(\cdot)$ and a single nugget constant, which enters through a heteroscedastic, covariate-dependent diagonal term. The naive premium and the credibility formula of Ohlsson and Johansson (2006) are special cases; under our distribution-free assumptions the latter is best linear rather than exact Bayesian. For autoregressive latent risk, the premium has an updating-type Kalman recursion with positive weights; it is always positive, and the maximal bonus is bounded by the persistence parameter. The autocovariance at the forecast lag is only partially identified from a short panel, and we characterize its identified set. All other inputs are identified by second moments of standardized residuals, and we propose a semi-parametric two-step GMM estimator that requires no distributional assumption on the latent process, with stage-1-corrected standard errors, Hansen specification tests and Wald tests of flat, static and vanishing serial covariances. In simulations with estimated parameters, the feasible premium captures 80--97\% of the oracle gain whenever latent heterogeneity is non-negligible, the tests are close to their nominal size, and a fitted static premium is never materially worse than the naive premium. Interval estimates of the latent variance are less reliable when the latent signal is weak or the residuals are very heavy-tailed, and the Tweedie power parameter must be chosen with care. An application to a public property insurance portfolio illustrates the method and its diagnostics.}
 
 \keyword{evolutionary credibility; Tweedie distribution; latent autoregressive process; Kalman filter; generalized method of moments; bonus--malus; experience rating}
 
@@ -73,23 +73,23 @@ Insurance claim costs have a large mass at zero, a heavy right tail and a varian
 
 Classical credibility treats the latent risk of a policyholder as constant over time, so past years are exchangeable and receive equal weight. In practice, driving habits, occupation, health and exposure change, so the latent risk evolves. Recent experience is then more informative than old experience. Evolutionary credibility models make this explicit by letting the latent risk follow a stationary process \citep{gerber1975,sundt1981,albrecht1985,buhlmann2005course}. In frequency models with autoregressive random effects, the resulting premiums discount the age of claims \citep{pinquet2001,bolance2003}.
 
-\textbf{Tweedie models and credibility.} Tweedie GLMs are widely used for pure premiums because the compound Poisson--gamma representation produces exact zeros and continuous positive amounts \citep{jorgensen1994fitting,smyth2002fitting}. \citet{jewell1974credible} showed that linear credibility is exact Bayesian for conjugate exponential families. \citet{ohlsson2006exact} extended exactness to Tweedie models with a multiplicative random effect. The resulting credibility weights are proportional to $\mu^{2-p}$, the natural Tweedie weights. Related work includes bonus--malus systems with separate frequency and severity components \citep{frangos2001design}, Tweedie models with distribution-free random effects \citep{ma2018tweedie}, and multivariate Tweedie credibility \citep{jeong2024tweedie}. These works treat the latent effect as constant over time.
+\textbf{Tweedie models and credibility.} Tweedie GLMs are widely used for pure premiums because the compound Poisson--gamma representation produces exact zeros and continuous positive amounts \citep{jorgensen1994fitting,smyth2002fitting}. \citet{jewell1974credible} showed that linear credibility is exact Bayesian for conjugate exponential families. \citet{ohlsson2006exact} extended exactness to Tweedie models with a multiplicative random effect. The resulting credibility weights are proportional to $\mu^{2-p}$, the natural Tweedie weights. In the conjugate setting of \citet{ohlsson2006exact}, ``exact'' means that the linear credibility estimator coincides with the Bayesian posterior mean; without conjugate-prior conditions, the same formula is only the best linear predictor. Related work includes bonus--malus systems with separate frequency and severity components \citep{frangos2001design}, Tweedie models with distribution-free random effects \citep{ma2018tweedie}, and multivariate Tweedie credibility \citep{jeong2024tweedie}. \citet{ma2018tweedie} specify only the first two moments of a random effect in a Tweedie GLM for skewed longitudinal data; their random effect is constant within a subject. \citet{jeong2024tweedie} develops semi-parametric Tweedie credibility for several coverages whose latent effects are correlated with an exchangeable structure. In all these works the latent effect is constant over time.
 
-\textbf{Evolutionary credibility.} \citet{gerber1975} introduced credibility formulas of the updating type, and \citet{sundt1981} developed recursive credibility estimation. In these, the premium is revised each year from the previous premium and the latest observation, which is a Kalman filter. \citet{albrecht1985} derived credibility for Poisson claim counts driven by a weakly stationary latent sequence, with recursive formulas for the coefficients. This is the closest antecedent of Theorem~\ref{thm:main}. Chapter~9 of \citet{buhlmann2005course} presents evolutionary models and their recursive (Kalman) computation in general. \citet{pinquet2001} modelled the age of claims in bonus--malus systems. \citet{bolance2003} estimated and tested autoregressive specifications of random effects in frequency models by moment methods, which is the spirit of our Section~\ref{sec:estimation}. \citet{pinquet2020} studied positivity of credibility weights under long-memory ARFIMA$(0,d,0)$ specifications, which is related to our Proposition~\ref{prop:kalman}. \citet{taylor2018} extended evolutionary credibility to hierarchical structures. Ahn et al. \citep{ahn2021ordering} also studied orderings of evolutionary credibility factors  in relation to the covariance structure of the dynamic random effects.
+\textbf{Evolutionary credibility.} \citet{gerber1975} introduced credibility formulas of the updating type, and \citet{sundt1981} developed recursive credibility estimation. In these, the premium is revised each year from the previous premium and the latest observation, which is a Kalman filter. \citet{albrecht1985} derived credibility for Poisson claim counts driven by a weakly stationary latent sequence, with recursive formulas for the coefficients. This is the closest antecedent of Theorem~\ref{thm:main}. Chapter~9 of \citet{buhlmann2005course} presents evolutionary models and their recursive (Kalman) computation in general. \citet{pinquet2001} modelled the age of claims in bonus--malus systems. \citet{bolance2003} estimated and tested autoregressive specifications of random effects in frequency models by moment methods, which is the spirit of our Section~\ref{sec:estimation}. \citet{pinquet2020} studied positivity of credibility weights under long-memory ARFIMA$(0,d,0)$ specifications, which is related to our Proposition~\ref{prop:kalman}. \citet{taylor2018} extended evolutionary credibility to hierarchical structures. \citet{chen2020evolutionary} studied risk-loaded (variance-based) premiums under the evolutionary models of \citet{gerber1975} and \citet{albrecht1985}, including stationary ARMA risk processes, in a homogeneous setting without rating factors. \citet{ahn2021ordering} studied orderings of credibility factors in relation to the covariance structure of dynamic random effects.
 
 \textbf{Dependence in insurance losses.} Copula and multilevel models capture dependence across coverages and over time \citep{shi2016insurance,frees2016multivariate}. Multivariate Tweedie constructions have been used for capital and reserving \citep{furman2010multivariate,avanzi2016stochastic,alai2016multivariate}. These models describe dependence in the joint distribution of losses. Our focus is the design of linear credibility premiums that exploit the serial dependence of the latent risk.
 
-\textbf{Positioning.} Relative to \citet{albrecht1985} and its successors, this paper adds four elements. First, the conditional response is Tweedie with power variance, so the nugget $a\mu_{it}^{p-2}$ is heteroscedastic and depends on covariates inside a GLM rating structure. Second, the exchangeable special case coincides exactly with \citet{ohlsson2006exact}. Third, we prove positivity and bonus bounds. Fourth, the GMM estimator needs no distributional assumption on $\theta$ and comes with tests of static versus evolutionary credibility. The paper builds on the first author's MSc project \citep{kang2026}.
+\textbf{Positioning.} We separate what is standard from what is new. Theorem~\ref{thm:main} is the standard best-linear-projection formula, the same device that underlies the evolutionary credibility of \citet{gerber1975}, \citet{albrecht1985} and \citet{chen2020evolutionary}. Its content lies in the covariance structure to which it is applied: a multiplicative latent factor in a log-link Tweedie GLM, for which the within-policy noise enters as a heteroscedastic, covariate-dependent nugget $a\mu_{it}^{p-2}$ that changes from year to year with the rating factors. Relative to the static Tweedie models of \citet{ohlsson2006exact}, \citet{ma2018tweedie} and \citet{jeong2024tweedie}, the latent effect evolves over time, so the credibility weights are no longer determined by a single credibility constant, and the exchangeable case reproduces the formula of \citet{ohlsson2006exact} as a best linear (not exact Bayesian) predictor. Relative to the evolutionary models of \citet{albrecht1985} and \citet{chen2020evolutionary}, which consider homogeneous portfolios and known structure parameters, the new elements are (i) the structural results of Proposition~\ref{prop:kalman} for AR(1) risk with a time-varying nugget, namely positivity of the weights and of the premium, the bonus bound, comparative statics in the spirit of \citet{ahn2021ordering} and conditions for recency; (ii) the partial identification of the forecast-lag covariance $\gamma(T)$ from a short panel (Proposition~\ref{prop:ident}); and (iii) a feasible, distribution-free moment estimator with inference and diagnostic tests, evaluated with estimated parameters, under departures from the assumptions and on real data. The paper builds on the first author's MSc project \citep{kang2026}.
 
 This paper develops evolutionary credibility for Tweedie claim costs inside a GLM rating structure. Conditional on a multiplicative latent factor $\theta_{it}$ with mean one, the claim cost $Z_{it}$ of policyholder $i$ in year $t$ is Tweedie with mean $\mu_{it}\theta_{it}$, where $\mu_{it}=\exp(\bx_{it}^\top\bbeta)$. The latent factor is only assumed to be second-order stationary with autocovariance $\gamma(\ell)$. The contributions are as follows.
 \begin{enumerate}
-\item \textbf{A closed-form premium for any stationary latent process (Theorem~\ref{thm:main}).} The best linear predictor of next year's claim cost is the GLM premium times a credibility factor computed from $\gamma(\cdot)$ and a single nugget constant $a=\phi\,\E[\theta^p]$. The within-policy noise enters through a heteroscedastic, covariate-dependent diagonal term $a\mu_{it}^{p-2}$. The independent, exchangeable (static), $\theta$-scale AR(1) and log-normal AR(1) cases are corollaries. The exchangeable case reproduces the Tweedie credibility estimator of \citet{ohlsson2006exact}.
+\item \textbf{A closed-form premium for any stationary latent process (Theorem~\ref{thm:main}).} Applying the best linear projection to the Tweedie GLM covariance structure, the premium is the GLM premium times a credibility factor computed from $\gamma(\cdot)$ and a single nugget constant $a=\phi\,\E[\theta^p]$. The within-policy noise enters through a heteroscedastic, covariate-dependent diagonal term $a\mu_{it}^{p-2}$. The independent, exchangeable (static), $\theta$-scale AR(1) and log-normal AR(1) cases are corollaries. The exchangeable case reproduces the formula of the Tweedie credibility estimator of \citet{ohlsson2006exact}.
 \item \textbf{Structural results for AR(1) dependence (Proposition~\ref{prop:kalman}).} The premium has an updating-type (Kalman) recursion that costs $O(T)$ operations per policy. All weights are positive and add up to less than the autoregressive parameter $\rho$. The premium is therefore always positive, and the maximal bonus is bounded by $\rho$. We also give conditions under which recent years receive more weight than older ones, and show that this ordering can fail when the GLM mean changes over time.
-\item \textbf{Semi-parametric GMM estimation and tests (Section~\ref{sec:estimation}).} Every input of the premium is identified by second moments of the standardized residuals $e_{it}=Z_{it}/\mu_{it}-1$. Our two-step generalized method of moments (GMM) estimator needs no distributional assumption on the latent process. It has closed-form, precision-weighted moments, stays inside the parameter space, and comes with a sandwich variance that corrects for first-stage estimation of $\bbeta$. It also provides a \citet{hansen1982} specification test and Wald tests of static versus evolutionary credibility and of no dependence.
-\item \textbf{Simulation evidence with estimated parameters (Section~\ref{sec:simulation}).} A simulation study with time-varying covariates shows that the estimator is accurate, the Wald tests have power where the latent signal is non-negligible, and the feasible premium recovers most of the gain of the infeasible oracle-parameter premium. Exact population mean squared errors serve as a unit test of the simulation engine.
+\item \textbf{Identification, estimation and tests (Section~\ref{sec:estimation}).} Every input of the premium except the forecast-lag covariance $\gamma(T)$ is identified by second moments of the standardized residuals $e_{it}=Z_{it}/\mu_{it}-1$; $\gamma(T)$ is partially identified, and Proposition~\ref{prop:ident} gives its identified set and the implied range of premiums. Our two-step generalized method of moments (GMM) estimator needs no distributional assumption on the latent process. It has closed-form, precision-weighted moments, stays inside the parameter space, and comes with a sandwich variance that corrects for first-stage estimation of $\bbeta$ and, when $p$ is estimated, of $p$. It also provides \citet{hansen1982} specification tests and Wald tests of flat positive-lag covariances, of a static latent risk and of vanishing serial covariances, and we state which pricing decisions each test can support.
+\item \textbf{Evidence with estimated parameters (Sections~\ref{sec:simulation} and~\ref{sec:application}).} A simulation study with time-varying covariates shows that the estimator is accurate, the Wald tests have close to nominal size and power where the latent signal is non-negligible, and the feasible premium recovers most of the gain of the infeasible oracle-parameter premium. Further designs vary the sample size, the length of the history and the power parameter, and examine an unknown $p$, latent dependence outside the AR(1) family, unbalanced panels with exposure and informative lapse. Exact population mean squared errors serve as a unit test of the simulation engine. An application to the Wisconsin Local Government Property Insurance Fund illustrates the method and its diagnostics on real data.
 \end{enumerate}
 
-The paper is organized as follows. Section~\ref{sec:model} presents the model and derives the premium and its properties. Section~\ref{sec:estimation} develops estimation and inference, and Section~\ref{sec:simulation} reports the simulation study. Section~\ref{sec:discussion} concludes. Proofs and the exact mean squared error of linear premiums are in the appendices.
+The paper is organized as follows. Section~\ref{sec:model} presents the model and derives the premium and its properties. Section~\ref{sec:estimation} develops identification, estimation and inference, Section~\ref{sec:simulation} reports the simulation study and Section~\ref{sec:application} the empirical illustration. Section~\ref{sec:discussion} concludes. Proofs and the exact mean squared error of linear premiums are in the appendices.
 
 %=================================================================
 \section{Framework for Tweedie Evolutionary Credibility}\label{sec:model}
@@ -196,7 +196,7 @@ The premium is a multiplicative experience correction to the GLM premium. The we
 \begin{equation}\label{eq:static}
 P_{T+1}=\mu_{T+1}\,\frac{\kappa+\sum_{t=1}^TZ_t\,\mu_t^{1-p}}{\kappa+\sum_{t=1}^T\mu_t^{2-p}}.
 \end{equation}
-This is the Tweedie credibility estimator of \citet{ohlsson2006exact}: a B\"uhlmann--Straub-type estimator with natural weights $\mu_t^{2-p}$ and credibility constant $\kappa$.
+This is the formula of the Tweedie credibility estimator of \citet{ohlsson2006exact}: a B\"uhlmann--Straub-type estimator with natural weights $\mu_t^{2-p}$ and credibility constant $\kappa$. Under Assumption~\ref{ass:model} it is the best linear predictor; it equals the Bayesian posterior mean (``exact credibility'') only under the additional conjugate-prior conditions of \citet{ohlsson2006exact}.
 \item[(iii)] \textup{$\theta$-scale AR(1).} If $\gamma(\ell)=v\rho^\ell$, then $\bw=(R_T+v^{-1}D_T)^{-1}(\rho^T,\dots,\rho)^\top$ with $[R_T]_{ts}=\rho^{|t-s|}$.
 \item[(iv)] \textup{Log-normal AR(1).} If $\log\theta_t$ is a Gaussian AR(1), \eqref{eq:premium} holds with $\gamma(\ell)$ and $a$ given by \eqref{eq:logar1}.
 \end{enumerate}
@@ -257,8 +257,19 @@ The lag moments \eqref{eq:lagmom} do not depend on $\phi$, $p$ or the law of $\t
 \begin{itemize}
 \item $\gamma(1),\dots,\gamma(T-1)$ are identified nonparametrically by \eqref{eq:lagmom};
 \item $\gamma(0)$ and $a$ are identified separately by \eqref{eq:diagmom} whenever $\mu_{it}^{p-2}$ varies across observations, which is the case with any nontrivial rating structure;
-\item $\gamma(T)$, which enters $\bc_T$, cannot be identified nonparametrically from a $T$-year panel and requires a parametric structure or an extrapolation rule.
+\item $\gamma(T)$, which enters $\bc_T$, is not point identified nonparametrically from a $T$-year panel: no policy is observed at two dates $T$ years apart. It is partially identified (Proposition~\ref{prop:ident}) and point identified under a parametric structure.
 \end{itemize}
+
+\begin{Proposition}[Identification of the forecast-lag covariance]\label{prop:ident}
+Let $\gamma(0),\dots,\gamma(T-1)$ be given with $\Gamma_T$ positive definite, write $B=\Gamma_T^{-1}$ and $\boldsymbol u=(\gamma(1),\dots,\gamma(T-1))^\top$, and set $A_2=B_{TT}$, $A_1=\sum_{s=1}^{T-1}B_{Ts}\gamma(s)$ and $A_0=\boldsymbol u^\top B_{[1:T-1]}\boldsymbol u-\gamma(0)$, where $B_{[1:T-1]}$ is the leading $(T-1)\times(T-1)$ block of $B$.
+\begin{enumerate}
+\item[(i)] The values of $\gamma(T)$ that are compatible with the identified covariances, i.e., for which $\gamma(0),\dots,\gamma(T)$ is the initial segment of the autocovariance function of some second-order stationary process, form the interval $[\gamma_-,\gamma_+]$ with $\gamma_\pm=\{-A_1\pm(A_1^2-A_0A_2)^{1/2}\}/A_2$. Its midpoint $-A_1/A_2$ is the value implied by the AR$(T-1)$ (maximum-entropy) extension.
+\item[(ii)] With all other inputs fixed, the premium \eqref{eq:premium} is affine in $\gamma(T)$: $P_{T+1}=\mu_{T+1}\{1+\tilde\bc^\top(\Gamma_T+D_T)^{-1}\be_T+\gamma(T)\,[(\Gamma_T+D_T)^{-1}\be_T]_1\}$, where $\tilde\bc=(0,\gamma(T-1),\dots,\gamma(1))^\top$. Over the identified set it therefore ranges between its values at $\gamma_-$ and $\gamma_+$, and the range is proportional to the weight of the oldest year.
+\item[(iii)] Under a parametric structure $\gamma(\ell)=\gamma(\ell;\bpsi)$ for which $\bpsi\mapsto(\gamma(0;\bpsi),\dots,\gamma(T-1;\bpsi))$ is injective, $\gamma(T)=\gamma(T;\bpsi)$ is point identified. For S1 and S2 below this holds for $T\ge2$ whenever $v>0$, because $\rho=\gamma(1)/\gamma(0)$ and $\rho_W=\log\{1+\gamma(1)\}/\log\{1+\gamma(0)\}$.
+\end{enumerate}
+\end{Proposition}
+
+The proof is in Appendix~\ref{app:proofs}. Part (i) makes the extrapolation problem explicit: the data restrict $\gamma(T)$ only through positive semidefiniteness, and the identified set is typically wide (for the log-normal AR(1) of Section~\ref{sec:simulation} with $v=0.5$ and $r(1)=0.7$, it is $[-0.16,0.35]$, whereas $\gamma(5)=0.094$, almost exactly the midpoint $0.094$ of the AR(4) extension). Part (ii) shows why this matters less for pricing than the width of the set suggests: $\gamma(T)$ multiplies only the oldest year's contribution, whose weight is small whenever the latent risk is not close to static. Any feasible premium must therefore either impose a structure (part (iii)), which identifies $\gamma(T)$ by the functional form of the autocovariance, or use an extrapolation rule inside the identified set; we do both below and report the sensitivity.
 
 \subsection{Two-Step Estimator}
 
@@ -287,7 +298,7 @@ Let $\boldsymbol m_i(\boeta)=(h_{i1},h_{i2},g_{i1},\dots,g_{i,T-1})^\top$ and $\
 \item S1 ($\theta$-scale AR(1)): $\bpsi=(v,\rho,a)$, $\gamma(\ell)=v\rho^\ell$; Proposition~\ref{prop:kalman} applies;
 \item S2 (log-normal AR(1)): $\bpsi=(\sigma_W^2,\rho_W,a)$, $\gamma(\ell)=\exp(\sigma_W^2\rho_W^\ell)-1$;
 \item S3 (exchangeable): $\bpsi=(v,a)$, $\gamma(\ell)=v$, which gives a \emph{fitted} static benchmark through Corollary~\ref{cor:special}(ii);
-\item NP: $\widehat\boeta$ itself, with the tail $\hat\gamma(T)=\hat\gamma(T-1)\min\{\hat\gamma(T-1)/\hat\gamma(T-2),1\}$ when both are positive, and $0$ otherwise.
+\item NP: $\widehat\boeta$ itself, with the tail $\hat\gamma(T)=\hat\gamma(T-1)\min\{\hat\gamma(T-1)/\hat\gamma(T-2),1\}$ when both are positive, and $0$ otherwise, projected onto the estimated identified set $[\hat\gamma_-,\hat\gamma_+]$ of Proposition~\ref{prop:ident}. The rule continues the last observed decay ratio geometrically, which reproduces $\gamma(T)$ exactly under AR(1) dependence and, by the cap at one, never lets the covariance increase with the lag. Because the geometric continuation can leave the identified set even when the observed-lag Toeplitz matrix is valid (for example, $(\gamma(0),\gamma(1),\gamma(2))=(1,0.1,0.9)$ gives $\hat\gamma(3)=0.9$, outside $[-0.09,0.29]$), the projection is needed to keep $\Gamma_{T+1}$ positive semidefinite. If the estimated $\Gamma_T$ is itself not positive definite, the lags are first shrunk toward zero by the smallest common factor that restores it.
 \end{itemize}
 The efficient two-step GMM estimator is
 \begin{equation}\label{eq:gmm}
@@ -318,23 +329,32 @@ Suppose Assumption~\ref{ass:model} holds with $(\bx_i,\boldsymbol\theta_i,\bolds
 (i) follows from a first-order expansion of $\bar{\boldsymbol m}(\widehat\boeta;\widehat\bbeta)=\boldsymbol0$ around $(\boeta_0,\bbeta_0)$ combined with $\widehat\bbeta-\bbeta_0=-S^{-1}I^{-1}\sum_i\boldsymbol s_i+o_p(I^{-1/2})$. The moment conditions hold for any weights that are functions of covariates, so estimating the weights does not affect the limit. (ii) and (iii) are standard results for optimal minimum distance and GMM \citep{hansen1982,newey1994}.
 \end{proof}
 
-In practice, $G_\beta$ is computed by numerical differentiation of $\bar{\boldsymbol m}$ with the weights held fixed, and $\widehat\Omega$ is the sample covariance of the $\tilde{\boldsymbol m}_i$. A policyholder-level (cluster) bootstrap is a simple alternative. Delta-method intervals for $v$ are formed on the log scale.
+In practice, $G_\beta$ is computed by numerical differentiation of $\bar{\boldsymbol m}$ with the weights held fixed, and $\widehat\Omega$ is the sample covariance of the $\tilde{\boldsymbol m}_i$. Delta-method intervals for $v$ are formed on the log scale.
+
+\textbf{Scope of the asymptotic approximation.} Proposition~\ref{prop:asy} treats $p$ as known (see Remark~\ref{rem:p} for estimated $p$) and requires an interior $\bpsi_0$ and a full-rank $H$. Both conditions fail at the edges of the parameter space that matter in practice. As $v\to0$, the columns of $H$ for $\rho$ (or $\rho_W$) vanish, because $\gamma(\ell)=v\rho^\ell$ carries no information about $\rho$; as $\rho\to1$, S1 approaches the boundary of its parameter space. Near these edges the normal and $\chi^2$ approximations are poor in moderate samples, and fits on or near the box of Section~\ref{sec:estimation} are common. A second, distinct source of finite-sample error is the heavy tail of $\hat e_{it}^2$: the variance of the diagonal moment involves $\E[\theta^4]$ and the fourth moment of the Tweedie noise, so $\widehat\Omega$ is itself noisy and the distribution of $\hat v$ is skewed when $v$ is large. We therefore also report policyholder-level bootstrap percentile intervals \citep{efron1993}: each draw resamples policyholders with replacement, recomputes $\widehat\boeta^\ast=\widehat\boeta+\bar A^{\ast-1}\bar{\tilde{\boldsymbol m}}^\ast$ from the resampled stage-1-corrected contributions, which retains their skewness, and refits the structure. Section~\ref{sec:simulation} documents where each type of interval can be relied upon.
+
+\begin{Remark}[Unknown power parameter]\label{rem:p}
+If $p$ is unknown, it enters the moments through $q_{it}=\mu_{it}^{p-2}$, and the lag moments \eqref{eq:lagmom} do not depend on it. With the additional diagonal instrument $\hat q_{it}\log\hat\mu_{it}$, which is the derivative of $q_{it}$ with respect to $p$, the diagonal block has three moment conditions for $(\gamma(0),a,p)$. It is exactly identified, so the one overidentifying restriction that the extra instrument would supply for fixed $p$ is used up and no specification test of the variance function remains. Local identification requires $a>0$ and that $1$, $\mu_{it}^{p-2}$ and $\mu_{it}^{p-2}\log\mu_{it}$ be linearly independent over the covariate distribution, which holds as soon as $\log\mu_{it}$ takes at least three distinct values. Stacking the GLM quasi-score, the three diagonal moments and the lag moments gives a just-identified system in $(\bbeta,\boeta,p)$, whose sandwich covariance propagates the uncertainty of $\hat p$ into $\widehat V$ and hence into every structure fitted by \eqref{eq:md}. If instead $p$ is estimated by another root-$I$ consistent method, its estimating equation replaces the third diagonal moment in the same stack. The identifying information about $p$ in the diagonal block is, however, weak (Section~\ref{sec:studyC}), so in practice we recommend the profile likelihood estimator of Section~\ref{sec:practical} together with a policyholder-level bootstrap of the whole procedure.
+\end{Remark}
 
 \subsection{Tests}\label{sec:tests}
 
+All tests are Wald tests on the unrestricted NP estimates $\widehat\boeta$, so there is no boundary problem, or $J$ tests of a fitted structure. In spirit they parallel the tests of \citet{bolance2003} for frequency models.
 \begin{itemize}
 \item \emph{Specification.} The $J$ statistic of Proposition~\ref{prop:asy}(iii) tests a parametric structure, with $T-2$ degrees of freedom for S1 and S2 and $T-1$ for S3.
-\item \emph{Static versus evolutionary credibility.} The Wald statistic for $H_0:\gamma(1)=\dots=\gamma(T-1)$, computed from the NP estimates, is asymptotically $\chi^2_{T-2}$. It does not require testing $\rho=1$ on the boundary of S1, and it does not involve the diagonal moments, so it is robust to misspecification of the variance function. In spirit it parallels the tests of \citet{bolance2003} for frequency models.
-\item \emph{No dependence.} The Wald statistic for $H_0:\gamma(1)=\dots=\gamma(T-1)=0$ from the NP estimates is asymptotically $\chi^2_{T-1}$. The NP estimates are unrestricted, so there is no boundary problem. Testing $v=0$ within S1 requires the boundary theory of \citet{andrews1999}.
+\item \emph{Flat positive-lag covariances.} The Wald statistic for $H_0^{\rm flat}:\gamma(1)=\dots=\gamma(T-1)$ is asymptotically $\chi^2_{T-2}$. It does not involve the diagonal moments, so it is robust to misspecification of the variance function and of $p$.
+\item \emph{Static latent risk.} The Wald statistic for $H_0^{\rm static}:\gamma(0)=\gamma(1)=\dots=\gamma(T-1)$, the full set of covariance restrictions of S3, is asymptotically $\chi^2_{T-1}$. It does not require testing $\rho=1$ on the boundary of S1, but through $\hat\gamma(0)$ it relies on the diagonal moment \eqref{eq:diagmom} and hence on the nugget being proportional to $\mu_{it}^{p-2}$.
+\item \emph{No serial covariance at the observed lags.} The Wald statistic for $H_0^{\rm 0}:\gamma(1)=\dots=\gamma(T-1)=0$ is asymptotically $\chi^2_{T-1}$. Testing $v=0$ within S1 would instead require the boundary theory of \citet{andrews1999}.
 \end{itemize}
+\textbf{What the tests can support.} The three null hypotheses are nested in different ways and support different decisions. $H_0^{\rm flat}$ is weaker than a static latent risk: it also holds when $\theta_{it}$ has a permanent and a transitory component, e.g., $\theta_{it}=1+U_i+V_{it}$ with independent mean-zero $U_i$ and $V_{it}$, for which every positive-lag covariance equals $\Var(U_i)$ but $\gamma(0)=\Var(U_i)+\Var(V_{it})$ and risk changes from year to year. Non-rejection of $H_0^{\rm flat}$ therefore supports equal treatment of past years relative to one another, not a time-constant latent factor. Under such a permanent-plus-transitory structure, the best linear premium still gives equal weight to past years with equal $\mu_{it}$, but its credibility depends on $\gamma(0)-\gamma(1)$ as well, which only $H_0^{\rm static}$ or the $J$ test of S3 can detect (Section~\ref{sec:studyC}). Rejection of $H_0^{\rm flat}$ is evidence that the weights should decay with the age of the experience. $H_0^{\rm static}$ is the full exchangeable model and the appropriate test of a time-constant latent factor, at the price of relying on the diagonal variance model. Non-rejection of $H_0^{\rm 0}$ establishes zero covariances only at lags $1,\dots,T-1$; it neither establishes independence nor $\gamma(T)=0$, since by Proposition~\ref{prop:ident} the identified set for $\gamma(T)$ under $H_0^{\rm 0}$ is $[-\gamma(0),\gamma(0)]$. It supports the naive premium only together with the a priori restriction that covariances do not increase with the lag, which is satisfied by every structure in Section~\ref{sec:examples}. Rejection of $H_0^{\rm 0}$ shows that experience rating can improve on the naive premium.
 
 \subsection{Practical Extensions}\label{sec:practical}
 
-\textbf{Choice of $p$.} The marginal variance is $\Var (Z_{it})=a\mu_{it}^p+v\mu_{it}^2$, so a marginal Tweedie profile likelihood estimates a working value of $p$ that is biased toward 2. Instead, $p$ can be chosen to minimize the $J$ statistic of the diagonal moments \eqref{eq:diagmom} with the extra instrument $\hat q_{it}\log\hat\mu_{it}$ (one overidentifying restriction), or estimated jointly with $\boeta$. Sensitivity to $p$ should be reported.
+\textbf{Choice of $p$.} The power parameter determines the nugget $a\mu_{it}^{p-2}$ and hence the credibility weights. Remark~\ref{rem:p} gives a moment estimator and its identification conditions, but the diagonal moments carry little information about $p$ in samples of the size considered here (Section~\ref{sec:studyC}). A more precise alternative is the marginal Tweedie profile likelihood under working independence, computed with the series density of \citet{dunn2005series}: for each $p$ on a grid, $\bbeta$ solves the quasi-score and $\phi$ maximizes the likelihood. Because the marginal variance is $\Var(Z_{it})=a\mu_{it}^p+v\mu_{it}^2$, this estimator is biased toward 2 when $v>0$. The simulations show that the bias is small and that overstating $p$ is much less harmful for the premium than understating it. The policyholder-level bootstrap of the whole procedure, with $p$ re-estimated in every draw, propagates the uncertainty in $\hat p$ into the premium and the standard errors, and sensitivity to $p$ should be reported.
 
 \textbf{Exposure.} For pure premiums $Y_{it}=Z_{it}/\varpi_{it}$ with exposure $\varpi_{it}$ and $Y_{it}\mid\theta_{it}\sim\Tw(\mu_{it}\theta_{it},\phi/\varpi_{it},p)$, set $e_{it}=Y_{it}/\mu_{it}-1$. The diagonal moment becomes $\gamma(0)+a\mu_{it}^{p-2}/\varpi_{it}$, and $q_{it}$ and the weights change accordingly.
 
-\textbf{Unbalanced panels.} Entry, exit and gaps need no special treatment. The sums in \eqref{eq:g}--\eqref{eq:h} run over observed years and observed pairs, and in \eqref{eq:premium} unobserved years are dropped. Equivalently, their nugget is set to infinity, which in Proposition~\ref{prop:kalman} means $K_t=0$.
+\textbf{Unbalanced panels.} Entry, exit and gaps require no change to the formulas. The sums in \eqref{eq:g}--\eqref{eq:h} run over observed years and observed pairs, and in \eqref{eq:premium} unobserved years are dropped. Equivalently, their nugget is set to infinity, which in Proposition~\ref{prop:kalman} means $K_t=0$. This is valid when observation is non-informative: whether policy $i$ is observed in year $t$ may depend on the covariates but not, given the covariates, on the latent path or the claims. Claim-related lapse or non-renewal violates this condition, because policyholders who remain in the portfolio are then selected on $\theta_{it}$, and both the GLM and the moment equations are biased. Similarly, the normalization $\E[\theta_{it}\mid\bx_i]=1$ excludes rating factors that are updated in response to past claims, such as no-claim discounts or experience modifications; such variables must be left out of $\bx_{it}$, since the credibility correction itself plays their role. Section~\ref{sec:studyC} quantifies the effect of claim-dependent lapse.
 
 \textbf{Computation.} The estimator requires one GLM fit, $O(IT^2)$ sums for the moment contributions and a low-dimensional minimum-distance problem. No numerical integration or MCMC is needed. For a portfolio of $I=10{,}000$ policies and $T=5$, the whole pipeline (GLM, moments, S1 fit and premiums) takes well under one second on a single CPU core.
 
@@ -473,13 +493,14 @@ $v$ & $r(1)$ & S1: $\hat v$ & S1: $\hat r(1)=\hat\rho$ & S2: $\hat v$ & S2: $\ha
 \end{table}
 
 \begin{table}[H]
-\caption{Study A: inference. Coverage (\%) of nominal 95\% Wald intervals for $v$ (log scale) and $r(1)$ under S2, and for $\gamma(1)$ under NP. Rejection rates (\%) at the 5\% level of the Wald tests of $H_0{:}\ \gamma(1)=\dots=\gamma(T-1)$ (static) and $H_0{:}\ \gamma(1)=\dots=\gamma(T-1)=0$ (no dependence). Bnd.: share (\%) of S1 fits with $\hat\rho>0.99$ or $\hat v<10^{-3}$.\label{tab:infA}}
+\caption{Study A: inference. Coverage (\%) of nominal 95\% intervals for $v$ and $r(1)$ under S2, by the delta method (Wald) and by the policyholder-level bootstrap (Boot., percentile, 299 draws), and of Wald intervals for $\gamma(1)$ under NP. Rejection rates (\%) at the 5\% level of the Wald tests of $H_0^{\rm flat}{:}\ \gamma(1)=\dots=\gamma(T-1)$, $H_0^{\rm static}{:}\ \gamma(0)=\gamma(1)=\dots=\gamma(T-1)$ and $H_0^{\rm 0}{:}\ \gamma(1)=\dots=\gamma(T-1)=0$; all three nulls are false in these designs, so the rates are powers. Bnd.: share (\%) of S1 fits with $\hat\rho>0.99$ or $\hat v<10^{-3}$.\label{tab:infA}}
+\begin{adjustwidth}{-\extralength}{0cm}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccc@{}}
+\begin{tabular*}{\fulllength}{@{\extracolsep{\fill}}ccccccccccc@{}}
 \toprule
- & & \multicolumn{3}{c}{Coverage (\%)} & \multicolumn{2}{c}{Rejection rate (\%)} & \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-$v$ & $r(1)$ & $v$ (S2) & $r(1)$ (S2) & $\gamma(1)$ (NP) & Static & No-dep. & Bnd. \\
+ & & \multicolumn{5}{c}{Coverage (\%)} & \multicolumn{3}{c}{Rejection rate (\%)} & \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-10}
+$v$ & $r(1)$ & $v$ Wald & $v$ Boot. & $r(1)$ Wald & $r(1)$ Boot. & $\gamma(1)$ (NP) & Flat & Static & No serial cov. & Bnd. \\
 \midrule
 %BEGIN tab_infA
 0.1 & 0.3 & 80.8 & 78.4 & 94.0 & 9.0 & 7.4 & 16.4 \\
@@ -505,11 +526,12 @@ $v$ & $r(1)$ & $v$ (S2) & $r(1)$ (S2) & $\gamma(1)$ (NP) & Static & No-dep. & Bn
 %END tab_infA
 \bottomrule
 \end{tabular*}
+\end{adjustwidth}
 \end{table}
 
 \subsection{Study B: Predictive Performance}
 
-Table~\ref{tab:predB} and Figures~\ref{fig:heatmap}--\ref{fig:gain} report predictive performance in year $T+1$.
+Table~\ref{tab:predB} and Figures~\ref{fig:heatmap}--\ref{fig:gain} report predictive performance in year $T+1$. Two benchmarks for the naive premium should be distinguished. The exact comparisons of Table~\ref{tab:exact} use the true $\bbeta$ in every premium, so they isolate the value of experience rating. In Table~\ref{tab:predB} and the following tables, the naive premium and all feasible premiums use the estimated GLM, while the oracle-parameter premium uses the true $\bbeta$; its gain there also includes the value of knowing $\bbeta$, which is why the two tables report different oracle gains.
 
 \textbf{Size of the attainable gain (Table~\ref{tab:exact}, Figure~\ref{fig:gain}).} Even the infeasible oracle-parameter premium reduces the out-of-sample MSE of claim costs only by 0.01--16\% (Table~\ref{tab:exact}). Most of the MSE is irreducible Tweedie noise around $\mu_{T+1}\theta_{T+1}$. On the premium-error scale, which is what a pricing actuary controls, the oracle gains are much larger: 1.3--46\% (Figure~\ref{fig:gain}). As theory predicts, the gain increases with both $v$ and $r(1)$. With correct moments, the ordering oracle parameters $\le$ best exchangeable $\le$ naive holds exactly in every cell.
 
@@ -520,7 +542,7 @@ Table~\ref{tab:predB} and Figures~\ref{fig:heatmap}--\ref{fig:gain} report predi
 \textbf{Variants (Table~\ref{tab:variants}).} Table~\ref{tab:variants} compares estimator variants. Joint GMM (S1) gains most over the lag-only variant where the lag moments are weak: by 10--31 percentage points of the oracle gain at $r(1)=0.3$ (for $v\ge0.25$) and by up to 14 points at $r(1)=0.5$. There, the diagonal moments carry real information about $v$. At $r(1)\ge0.7$ the differences are small ($-2$ to $7$ points). In the baseline design, equal weights lose 0--7 points, because the residuals are already standardized and $\mu$ is moderately heterogeneous. In the more heterogeneous design (last row of Table~\ref{tab:variants}), the precision weights matter more: the joint GMM captures 96\% of the gain, the equal-weight variant only 83\%. The nonparametric plug-in premium is unreliable. Its noisy $\hat\gamma(\ell)$ and extrapolated $\hat\gamma(T)$ occasionally produce extreme or negative premiums (up to 791 nonpositive premiums out of $10^6$ in a cell), which destroys its mean deviance. The NP estimates are therefore best used for testing, not pricing. Neither S1 (by Proposition~\ref{prop:kalman}) nor S2 (empirically) produced a single nonpositive premium. On the deviance scale, S1 improves on the naive premium in every cell with $v\ge0.25$.
 
 \begin{table}[H]
-\caption{Study B: relative reduction (\%) of out-of-sample MSE versus the naive premium (paired, mean over 500 replications, with Monte Carlo SE in parentheses), share (\%) of the oracle gain captured on the premium-error scale, and the share (\%) of replications in which S1 has a smaller premium error than naive. OP: oracle parameters.\label{tab:predB}}
+\caption{Study B: relative reduction (\%) of out-of-sample MSE versus the naive premium (paired, mean over 500 replications, with Monte Carlo SE in parentheses), share (\%) of the oracle gain captured on the premium-error scale, and the share (\%) of replications in which S1 has a smaller premium error than naive. OP: oracle parameters. Unlike Table~\ref{tab:exact}, where every premium uses the true $\bbeta$, the naive premium here is the feasible GLM premium $\hat\mu_{i,T+1}$, so the OP column also contains the gain from knowing $\bbeta$, and its values need not match the OP gains of Table~\ref{tab:exact}.\label{tab:predB}}
 \begin{adjustwidth}{-\extralength}{0cm}
 \small
 \begin{tabular*}{\fulllength}{@{\extracolsep{\fill}}cccccccccc@{}}
@@ -600,6 +622,94 @@ $v$ & $r(1)$ & Static & S1 & S1 lag & S1 equal & S2 & NP & Static & S1 & NP \\
 \end{tabular*}
 \end{table}
 
+\subsection{Study C: Size, Robustness and Operational Choices}\label{sec:studyC}
+
+%PROSE_C
+
+\begin{table}[H]
+\caption{Study C: rejection rates (\%) at the 5\% level under null and non-AR(1) designs, and share (\%) of the oracle gain captured by the fitted static and S1 premiums. Static: $\theta_{it}=\theta_i$; independent: serially independent $\theta_{it}$; permanent + transitory: $\log\theta_{it}=U_i+W_{it}$ with independent $W_{it}$, so that $\gamma(\ell)=0.25$ for $\ell\ge1$ and $\gamma(0)=0.5$; permanent + AR(1): $W_{it}$ a log-scale AR(1) with $\rho_W=0.5$ and $\gamma(\ell)\to0.2$. All designs use $I=2000$, $T=5$ and 500 replications. Rates under a true null are sizes (nominal 5\%); a dash means the test is not defined.\label{tab:size}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabular*}{\fulllength}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Wald tests} & \multicolumn{3}{c}{$J$ tests} & \multicolumn{2}{c}{Share of oracle gain (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Design & Flat & Static & No serial cov. & S1 & S2 & S3 & Static & S1 \\
+\midrule
+%BEGIN tab_size
+%END tab_size
+\bottomrule
+\end{tabular*}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\caption{Study C: sensitivity to the sample size, the length of the history and the power parameter, dependence outside the AR(1) family and operational departures (central cell $v=0.5$, $r(1)=0.7$ unless stated). Zero: share of zero claims. OP gain: reduction (\%) in premium error of the oracle-parameter premium versus naive. Share (\%) of the oracle gain captured. $\hat v/v$ and $\hat r(1)$: medians of the S1 estimates. Cov.: coverage (\%) of the 95\% Wald interval for $v$ under S2 (not shown where S2 is misspecified). $J$: rejection rate (\%) of the S1 specification test.\label{tab:sens}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabular*}{\fulllength}{@{\extracolsep{\fill}}lcccccccccc@{}}
+\toprule
+ & & & \multicolumn{4}{c}{Share of oracle gain (\%)} & \multicolumn{2}{c}{S1 medians} & & \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Design & Zero (\%) & OP gain (\%) & Static & S1 & S1 lag & NP & $\hat v/v$ & $\hat r(1)$ & Cov. & $J$ \\
+\midrule
+%BEGIN tab_sens
+%END tab_sens
+\bottomrule
+\end{tabular*}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\caption{Study C: unknown power parameter (central cell $v=0.5$, $r(1)=0.7$). Median [interquartile range] of the profile-likelihood and moment estimates of $p$, and share (\%) of the oracle gain captured and median $\hat v$ (truth $0.5$) of the S1 premium computed with the working value $p-0.2$, the true $p$, $p+0.2$ and the profile-likelihood estimate $\hat p$.\label{tab:p}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabular*}{\fulllength}{@{\extracolsep{\fill}}ccccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Estimate of $p$} & \multicolumn{4}{c}{Share of oracle gain (\%)} & \multicolumn{4}{c}{Median $\hat v$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+$p$ & Profile & Moment & $p-0.2$ & $p$ & $p+0.2$ & $\hat p$ & $p-0.2$ & $p$ & $p+0.2$ & $\hat p$ \\
+\midrule
+%BEGIN tab_p
+%END tab_p
+\bottomrule
+\end{tabular*}
+\end{adjustwidth}
+\end{table}
+
+%=================================================================
+\section{Empirical Illustration}\label{sec:application}
+
+%PROSE_APP
+
+\begin{table}[H]
+\caption{Wisconsin Local Government Property Insurance Fund, training years 2006--2009: estimates. NP estimates with stage-1-corrected standard errors in parentheses; Wald and $J$ $p$-values; last column: 95\% policyholder-level bootstrap interval for $v$ (200 draws, $p$ re-estimated in every draw). Claims in thousands of dollars.\label{tab:lgpif_est}}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Estimates} & Bootstrap 95\% \\
+\midrule
+%BEGIN tab_lgpif_est
+%END tab_lgpif_est
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[H]
+\caption{Wisconsin Local Government Property Insurance Fund: validation in 2010 for the policyholders with at least one training year. Reduction (\%) of the mean squared error and of the mean Tweedie deviance (at $\hat p$) relative to the naive GLM premium, and Gini index of the ordered Lorenz curve with the naive premium as base \citep{frees2011gini}.\label{tab:lgpif_val}}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Uncapped losses} & \multicolumn{3}{c}{Capped at \$250{,}000} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Premium & MSE red. (\%) & Dev.\ red. (\%) & Gini & MSE red. (\%) & Dev.\ red. (\%) & Gini \\
+\midrule
+%BEGIN tab_lgpif_val
+%END tab_lgpif_val
+\bottomrule
+\end{tabular*}
+\end{table}
+
 %=================================================================
 \section{Discussion and Conclusions}\label{sec:discussion}
 
@@ -666,6 +776,13 @@ NP & nonparametric (autocovariance) \\
 By induction, $u_t\le1$ for all $t$, since $u_{t+1}=\rho^2h(u_t,\delta_t)+1-\rho^2$ and $h(u_t,\delta_t)<u_t$. Therefore $K_{t-1}\delta_{t-1}=h(u_{t-1},\delta_{t-1})<1$ and $K_{t-1}<1$, and the left-hand side is smaller than $\rho(1-\rho)+\rho(\delta_t-\delta_{t-1})^+$. This is at most $1-\rho^2$ whenever $(\delta_t-\delta_{t-1})^+\le(1-\rho)/\rho$, that is, $d_t-d_{t-1}\le v(1-\rho)/\rho$. The counterexample in the main text violates this condition.
 
 \emph{(g)} As $\rho\to0$, $\bc_T\to\boldsymbol0$ while $\Gamma_T+D_T\to vI+D_T$ stays nonsingular. As $\rho\to1$, $\Gamma_T\to v\bone\bone^\top$ and $\bc_T\to v\bone$, and $(\Gamma_T+D_T)^{-1}$ is continuous because the limit is positive definite. With $d_t\equiv d$, the map $f(u)=\rho^2h(u,\delta)+1-\rho^2$ satisfies $0<f'(u)=\rho^2\delta^2/(u+\delta)^2<\rho^2$, so $u_t$ converges to the unique fixed point $u^\ast$. The fixed point solves $u^2+(1-\rho^2)(\delta-1)u-(1-\rho^2)\delta=0$, and $u^\ast$ is its positive root. The limiting weights follow from (b) with $K_s\to K^\ast$, and the sum converges by dominated convergence, since $w_{T+1-j}\le\rho^j$.
+
+\textbf{Proof of Proposition~\ref{prop:ident}.}
+\emph{(i)} A finite sequence $\gamma(0),\dots,\gamma(T)$ is the initial segment of the autocovariance function of a second-order stationary process if and only if the Toeplitz matrix $\Gamma_{T+1}=[\gamma(|t-s|)]_{t,s\le T+1}$ is positive semidefinite. Necessity is clear. For sufficiency, a positive definite $\Gamma_{T+1}$ is extended by the AR$(T)$ process whose Yule--Walker equations it satisfies, and a singular one by a limit of such extensions, since the set of autocovariance functions is closed under pointwise limits \citep[Section~1.5 and Chapter~8]{brockwell1991}. Partition $\Gamma_{T+1}$ with its first row and column $(\gamma(0),\boldsymbol u_{T}^\top)$, where $\boldsymbol u_T=(\boldsymbol u^\top,\gamma(T))^\top$, and with the trailing block $\Gamma_T$. Because $\Gamma_T$ is positive definite, $\Gamma_{T+1}$ is positive semidefinite if and only if the Schur complement $\gamma(0)-\boldsymbol u_T^\top B\boldsymbol u_T$ is nonnegative. Expanding the quadratic form in $x=\gamma(T)$ gives $A_2x^2+2A_1x+A_0\le0$, with $A_2=B_{TT}>0$, which holds exactly on $[\gamma_-,\gamma_+]$. The interval is nonempty, because the AR$(T-1)$ process whose Yule--Walker equations are satisfied by the positive definite $\Gamma_T$ supplies a compatible value of $\gamma(T)$. Finally, $\det\Gamma_{T+1}=\det\Gamma_T\{\gamma(0)-\boldsymbol u_T^\top B\boldsymbol u_T\}$ is maximized at the midpoint $x=-A_1/A_2$, and the maximum-entropy (Gaussian) extension is the one that maximizes $\det\Gamma_{T+1}$, which is the AR$(T-1)$ extension.
+
+\emph{(ii)} $\bc_T=\tilde\bc+\gamma(T)\boldsymbol\delta_1$, where $\boldsymbol\delta_1$ is the first unit vector, and \eqref{eq:premium} is linear in $\bc_T$. The weight of the oldest year is $w_1=\boldsymbol\delta_1^\top(\Gamma_T+D_T)^{-1}\bc_T$, and the coefficient of $\gamma(T)$ is $\mu_{T+1}[(\Gamma_T+D_T)^{-1}\be_T]_1$.
+
+\emph{(iii)} Injectivity means that $\bpsi$ is a function of $(\gamma(0),\dots,\gamma(T-1))$, hence so is $\gamma(T;\bpsi)$. For S1, $v=\gamma(0)$ and $\rho=\gamma(1)/\gamma(0)$; for S2, $\sigma_W^2=\log\{1+\gamma(0)\}$ and $\rho_W=\log\{1+\gamma(1)\}/\sigma_W^2$.
 
 \section{Exact Mean Squared Error of Linear Premiums}\label{app:mse}
 

@@ -1,13 +1,13 @@
 # Summarize ../results/*.rds into LaTeX tables (../results/tables), figures
 # (../figures) and ../results/summary.rds, and inline the tables into
-# ../main_ver3.tex between %BEGIN/%END markers.
+# ../main.tex between %BEGIN/%END markers.
 #
 # Usage (from the code/ directory):  Rscript make_tables.R
 
 RES <- file.path("..", "results")
 TAB <- file.path(RES, "tables")
 FIG <- file.path("..", "figures")
-TEX <- file.path("..", "main_ver3.tex")
+TEX <- file.path("..", "main.tex")
 dir.create(TAB, showWarnings = FALSE, recursive = TRUE)
 dir.create(FIG, showWarnings = FALSE)
 
@@ -18,6 +18,7 @@ load_cell <- function(name) readRDS(file.path(RES, paste0(name, ".rds")))
 
 # --- formatting helpers -------------------------------------------------------
 f <- function(x, d = 2) {
+  x <- ifelse(round(x, d) == 0, 0, x)                 # no "-0.0"
   s <- formatC(x, format = "f", digits = d)
   ifelse(substr(s, 1, 1) == "-", paste0("$-$", substring(s, 2)), s)
 }
@@ -74,13 +75,16 @@ write_tab("tab_estA", rows)
 rows <- character()
 for (v in V_GRID) for (r1 in R_GRID) {
   r <- load_cell(gname(v, r1))$reps
-  rows <- c(rows, row(v, r1, f(100 * mean(r$S2_cov_v), 1), f(100 * mean(r$S2_cov_r1), 1),
-                      f(100 * mean(r$np_cov_g1), 1), rej(r$p_static), rej(r$p_nodep),
+  rows <- c(rows, row(v, r1, f(100 * mean(r$S2_cov_v), 1), f(100 * mean(r$S2_bcov_v, na.rm = TRUE), 1),
+                      f(100 * mean(r$S2_cov_r1), 1), f(100 * mean(r$S2_bcov_r1, na.rm = TRUE), 1),
+                      f(100 * mean(r$np_cov_g1), 1), rej(r$p_flat), rej(r$p_static), rej(r$p_nodep),
                       f(100 * mean(r$S1_boundary), 1)))
   s <- summary_list[[gname(v, r1)]]
-  s[c("cov_v", "cov_r", "cov_g1", "static", "nodep", "boundary")] <- list(
-    mean(r$S2_cov_v), mean(r$S2_cov_r1), mean(r$np_cov_g1), mean(r$p_static < .05),
-    mean(r$p_nodep < .05), mean(r$S1_boundary))
+  s[c("cov_v", "bcov_v", "cov_r", "bcov_r", "cov_g1", "flat", "static", "nodep", "boundary",
+      "J_S2", "np_repair")] <- list(
+    mean(r$S2_cov_v), mean(r$S2_bcov_v, na.rm = TRUE), mean(r$S2_cov_r1), mean(r$S2_bcov_r1, na.rm = TRUE),
+    mean(r$np_cov_g1), mean(r$p_flat < .05), mean(r$p_static < .05),
+    mean(r$p_nodep < .05), mean(r$S1_boundary), mean(r$S2_pJ < .05), mean(r$np_repair))
   s$med <- sapply(r[c("S1_v", "S1_r1", "S2_v", "S2_r1")], median)
   summary_list[[gname(v, r1)]] <- s
 }
@@ -123,6 +127,106 @@ for (k in seq_along(names_v)) {
                                                function(m) share(r, m)))
 }
 write_tab("tab_variants", rows)
+# --- Table: size and power under null and non-AR(1) designs ---------------------
+have <- function(nm) file.exists(file.path(RES, paste0(nm, ".rds")))
+rejp <- function(p) if (all(is.na(p))) "---" else rej(p)
+NULLS <- c(static_v0.1 = "Static, $v=0.1$", static_v0.5 = "Static, $v=0.5$", static_v2 = "Static, $v=2$",
+           iid_v0.1 = "Independent, $v=0.1$", iid_v0.5 = "Independent, $v=0.5$", iid_v2 = "Independent, $v=2$",
+           pt = "Permanent + transitory", pa = "Permanent + AR(1)",
+           grid_v0.5_r0.7 = "Log-normal AR(1), $v=0.5$, $r(1)=0.7$")
+rows <- character()
+for (nm in names(NULLS)) if (have(nm)) {
+  r <- load_cell(nm)$reps
+  rows <- c(rows, row(NULLS[[nm]], rejp(r$p_flat), rejp(r$p_static), rejp(r$p_nodep),
+                      rejp(r$S1_pJ), rejp(r$S2_pJ), rejp(r$S3_pJ),
+                      f(rel_red(r, "static", "pe")[1], 1), f(rel_red(r, "S1", "pe")[1], 1),
+                      f(rel_red(r, "oracle_param", "pe")[1], 1)))
+  summary_list[[paste0("null_", nm)]] <- list(flat = mean(r$p_flat < .05), static = mean(r$p_static < .05),
+                             nodep = mean(r$p_nodep < .05), J = sapply(c("S1_pJ", "S2_pJ", "S3_pJ"),
+                             function(k) mean(r[[k]] < .05)),
+                             share = sapply(c("static", "S1", "S2", "NP"), function(m) share(r, m)),
+                             red_pe_op = rel_red(r, "oracle_param", "pe")[1],
+                             red_pe = sapply(c("static", "S1"), function(m) rel_red(r, m, "pe")[1]),
+                             med = sapply(r[c("S1_v", "S1_r1", "S3_v")], median))
+}
+write_tab("tab_size", rows)
+
+# --- Table: Study C sensitivity and operational departures ----------------------
+SENS <- c(grid_v0.5_r0.7 = "Baseline ($I=2000$, $T=5$, $p=1.5$)", I500 = "$I=500$", I1000 = "$I=1000$",
+          I5000 = "$I=5000$", T3 = "$T=3$", T8 = "$T=8$", p1.2 = "$p=1.2$", p1.8 = "$p=1.8$",
+          pt = "Permanent + transitory", pa = "Permanent + AR(1)",
+          unbal = "Late entry and exposure", lapse = "Claim-dependent lapse")
+rows <- character()
+for (nm in names(SENS)) if (have(nm)) {
+  x <- load_cell(nm); r <- x$reps; tr_v <- x$cell$v
+  rows <- c(rows, row(SENS[[nm]], f(100 * mean(r$zero_share), 0), f(rel_red(r, "oracle_param", "pe")[1], 1),
+                      fs(share(r, "static")), fs(share(r, "S1")), fs(share(r, "S1lag")), fs(share(r, "NP")),
+                      f(median(r$S1_v) / tr_v, 2), f(median(r$S1_r1), 2),
+                      if (nm %in% c("pt", "pa")) "---" else f(100 * mean(r$S2_cov_v), 0),
+                      rej(r$S1_pJ)))
+  summary_list[[paste0("sens_", nm)]] <- list(share = sapply(c("static", "S1", "S1lag", "S2", "NP"), function(m) share(r, m)),
+    red_pe_op = rel_red(r, "oracle_param", "pe")[1], red_pe_S1 = rel_red(r, "S1", "pe")[1],
+    med_v = median(r$S1_v), med_r = median(r$S1_r1), cov_v = mean(r$S1_cov_v), cov_v2 = mean(r$S2_cov_v),
+    J = mean(r$S1_pJ < .05), flat = mean(r$p_flat < .05, na.rm = TRUE), static = mean(r$p_static < .05),
+    nodep = mean(r$p_nodep < .05), boundary = mean(r$S1_boundary), np_repair = mean(r$np_repair),
+    nonpos = sapply(c("S1", "S2", "NP"), function(m) sum(r[[paste0("nonpos_", m)]])),
+    beat = mean(r$pe_S1 < r$pe_naive))
+}
+write_tab("tab_sens", rows)
+
+# --- Table: unknown power parameter ----------------------------------------------
+rows <- character()
+for (nm in c("p1.2", "p1.5", "p1.8")) if (have(nm)) {
+  x <- load_cell(nm); r <- x$reps; p0 <- x$cell$p
+  rows <- c(rows, row(f(p0, 1), med_iqr(r$p_prof), med_iqr(r$p_mom),
+                      fs(share(r, "S1pm")), fs(share(r, "S1")), fs(share(r, "S1pp")), fs(share(r, "S1pprof")),
+                      f(median(r$S1pm_v), 2), f(median(r$S1_v), 2), f(median(r$S1pp_v), 2), f(median(r$S1pprof_v), 2)))
+  summary_list[[paste0("pvar_", nm)]] <- list(
+    p_prof = quantile(r$p_prof, c(.25, .5, .75)), p_mom = quantile(r$p_mom, c(.25, .5, .75)),
+    p_mom_edge = mean(r$p_mom > 1.94 | r$p_mom < 1.06),
+    share = sapply(c("S1pm", "S1", "S1pp", "S1pprof"), function(m) share(r, m)),
+    med_v = sapply(c("S1pm_v", "S1_v", "S1pp_v", "S1pprof_v"), function(k) median(r[[k]])),
+    med_r = sapply(c("S1pm_r1", "S1_r1", "S1pp_r1", "S1pprof_r1"), function(k) median(r[[k]])))
+}
+write_tab("tab_p", rows)
+
+# --- Tables: empirical illustration ---------------------------------------------
+if (have("lgpif")) {
+  L <- readRDS(file.path(RES, "lgpif.rds"))
+  ci <- function(x, d = 2) { q <- quantile(x, c(.025, .975), na.rm = TRUE); sprintf("[%s, %s]", f(q[1], d), f(q[2], d)) }
+  rows <- character()
+  for (k in c("uncapped", "cap250")) {
+    A <- L[[k]]; se <- sqrt(diag(A$V)); B <- A$boot
+    rows <- c(rows, sprintf("\\multicolumn{5}{l}{\\emph{%s}} \\\\", if (k == "uncapped") "Uncapped losses" else "Losses capped at \\$250{,}000"))
+    rows <- c(rows, row("$\\hat p$ (profile)", f(A$p_hat, 3), "", "", ci(B[, "p"], 3)))
+    rows <- c(rows, row("NP: $\\hat\\gamma(0)$, $\\hat a$", sprintf("%s (%s)", f(A$eta[1]), f(se[1])),
+                        sprintf("%s (%s)", f(A$eta[2], 1), f(se[2], 1)), "", ""))
+    rows <- c(rows, row("NP: $\\hat\\gamma(1)$, $\\hat\\gamma(2)$, $\\hat\\gamma(3)$",
+                        sprintf("%s (%s)", f(A$eta[3]), f(se[3])), sprintf("%s (%s)", f(A$eta[4]), f(se[4])),
+                        sprintf("%s (%s)", f(A$eta[5]), f(se[5])), ""))
+    tt <- A$tests
+    rows <- c(rows, row("Wald $p$-values: flat, static, no serial cov.", f(tt$p_flat), f(tt$p_static), f(tt$p_nodep), ""))
+    rows <- c(rows, row("S1: $\\hat v$, $\\hat\\rho$; $J$ $p$-value", f(A$fits$S1$nat[1], 3), f(A$fits$S1$nat[2], 3), f(A$fits$S1$pJ), ci(B[, "v_S1"], 3)))
+    rows <- c(rows, row("S3: $\\hat v$, $\\hat a$; $J$ $p$-value", f(A$fits$S3$nat[1], 3), f(A$fits$S3$nat[2], 1), f(A$fits$S3$pJ), ci(B[, "v_S3"], 3)))
+  }
+  write_tab("tab_lgpif_est", rows)
+  rows <- character()
+  labs <- c(naive = "Naive (GLM)", static = "Static (S3)", S1 = "S1", S1lag = "S1 lag-only", S2 = "S2", NP = "NP")
+  for (m in names(labs)) {
+    cells <- character()
+    for (k in c("uncapped", "cap250")) {
+      E <- L[[k]]$eval
+      cells <- c(cells, f(100 * (E["naive", "mse"] - E[m, "mse"]) / E["naive", "mse"]),
+                 f(100 * (E["naive", "dev"] - E[m, "dev"]) / E["naive", "dev"]),
+                 if (m == "naive" || abs(E[m, "mse"] - E["naive", "mse"]) < 1e-8 * E["naive", "mse"]) "---"
+                 else f(E[m, "gini"], 3))
+    }
+    rows <- c(rows, row(labs[[m]], paste(cells, collapse = " & ")))
+  }
+  write_tab("tab_lgpif_val", rows)
+  summary_list$lgpif <- L
+}
+
 saveRDS(summary_list, file.path(RES, "summary.rds"))
 
 # --- Figures (static, print) ----------------------------------------------------

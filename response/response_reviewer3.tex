@@ -1,0 +1,176 @@
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{natbib}
+\usepackage{bbm}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+%\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\colorlet{LightRubineRed}{RubineRed!70!}
+\definecolor{BlueLUH}{cmyk}{1.0,0.7,0,0}
+\colorlet{DarkGreen}{green!50!black!100!white}
+
+\newcommand{\azure}[1]{{\color{azure}#1}}
+\newcommand{\purple}[1]{\textcolor{purple}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{setspace}
+\usepackage{bm}
+\onehalfspacing
+\definecolor{azure}{rgb}{0, 0.4, 0.8}
+\definecolor{crimson}{rgb}{0.8, 0.4, 0}
+\usepackage{multirow}
+\usepackage[]{natbib}
+%\bibliographystyle{apalike}
+
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,
+            pdfborder={0 0 0},
+            breaklinks=true}
+\urlstyle{same}  % don't use monospace font for urls
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\IfFileExists{parskip.sty}{%
+\usepackage{parskip}
+}{% else
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+%%% Use protect on footnotes to avoid problems with footnotes in titles
+\let\rmarkdownfootnote\footnote%
+\def\footnote{\protect\rmarkdownfootnote}
+
+%%% Change title format to be more compact
+\usepackage{titling}
+
+% Create subtitle command for use in maketitle
+\providecommand{\subtitle}[1]{
+  \posttitle{
+    \begin{center}\large#1\end{center}
+    }
+}
+
+\setlength{\droptitle}{-3em}
+
+  \title{Response to the comments on ``Tweedie Evolutionary Credibility with Autoregressive Latent Risk'' (mathematics-4778620) - Reviewer 3}
+    \pretitle{\vspace{\droptitle}\centering\Large}
+  \posttitle{\par}
+    \author{}
+    \preauthor{}\postauthor{}
+    \date{}
+    \predate{}\postdate{}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\boeta}{\boldsymbol{\eta}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bx}{\boldsymbol{x}}
+
+\begin{document}
+\maketitle
+
+We thank the reviewer for the careful reading of the manuscript and for the constructive comments, which helped us improve the paper substantially. In what follows, we summarize how each comment has been addressed. The reviewer's comments are in \emph{italics} and our responses are in \azure{blue}. Section, equation, proposition and table numbers below refer to the revised manuscript. Because a new identification result was added in Section 3.1, the asymptotic result that was Proposition 2 in the original submission is now Proposition 3, and the tables after Table 5 have new numbers.
+
+{Summary of the main changes.} (i) The Introduction now separates explicitly what is standard (the best-linear-projection formula of Theorem 1) from what is new, and compares the paper with Ahn et al.\ (2021), Ma et al.\ (2018), Jeong (2024) and Chen et al.\ (2020). (ii) A new Proposition 2 characterizes the identified set of the forecast-lag covariance $\gamma(T)$ and justifies the extrapolation rule. (iii) The tests are relabeled, a test of the full static model is added, and a new paragraph states what each test can and cannot support. (iv) A new Remark 2 and a revised paragraph ``Choice of $p$'' treat the unknown power parameter. (v) A new Study C (Section 4.4, Tables 8--10) reports empirical sizes under static and serially uncorrelated designs, varies $I$, $T$ and $p$, studies an unknown $p$ and departures from the assumptions, and the inference table now includes policyholder-level bootstrap intervals. (vi) A new Section 5 applies the method to a public insurance data set.
+
+{\large\textbf{Comments}:}
+
+\begin{itemize}
+
+\item \emph{1. The authors should clearly explain the novelty of the proposed methodology and its differences from existing studies, particularly Ahn et al. (2021), Ma et al. (2018), and Jeong (2024). The additional contributions of Theorem 1 and Proposition 1 beyond these studies should be explicitly identified.}
+
+\azure{Thank you for this comment. We have rewritten the paragraph ``Positioning'' in the Introduction (page 2) and the list of contributions, and we added a description of each of the three papers to the literature review.
+
+\begin{itemize}
+\item \textbf{Ma et al.\ (2018) and Jeong (2024)} consider Tweedie models with a distribution-free random effect (Ma et al.) and Tweedie credibility for several coverages whose latent effects have an exchangeable correlation (Jeong). In both, the latent effect of a policyholder is constant over time. In our model the latent factor evolves as a stationary process, so past years are no longer exchangeable and the premium cannot be summarized by a single credibility constant. The static case is recovered in Corollary 1(ii).
+\item \textbf{Ahn et al.\ (2021)} study orderings of credibility factors in relation to the covariance structure of dynamic random effects. Our Proposition 1(e) (monotonicity of the gains, of the most recent weight and of the total credibility in $v$) is in the same spirit, but it is specific to AR(1) risk with a time-varying, covariate-dependent nugget, which is the new feature of the Tweedie GLM setting.
+\end{itemize}
+
+\textbf{What is standard and what is new.} We now state explicitly (Introduction, ``Positioning'') that Theorem 1 is the standard best-linear-projection formula; its content lies in the covariance structure to which it is applied, namely a multiplicative latent factor in a log-link Tweedie GLM, for which the within-policy noise enters as a heteroscedastic nugget $a\mu_{it}^{p-2}$ that changes with the rating factors from year to year. The new elements are (i) the structural results of Proposition 1 for AR(1) risk with a time-varying nugget (updating-type recursion, positivity of all weights and of the premium, the bonus bound $S_T<\rho$, comparative statics, and the recency condition with a counterexample); (ii) the partial identification of $\gamma(T)$ (new Proposition 2); and (iii) the distribution-free moment estimator with stage-1-corrected inference, diagnostic tests and its evaluation with estimated parameters, under departures from the assumptions and on real data.}
+
+\item \emph{2. As acknowledged in Section 3.1, the autocovariance $\gamma(T)$ required in Equation (3) cannot be identified nonparametrically from a panel with $T$ fixed. The authors should clarify the identifiability conditions and provide further theoretical justification for the proposed extrapolation rule.}
+
+\azure{We have added Proposition 2 (Section 3.1, proof in Appendix A), which answers this question formally.
+\begin{itemize}
+\item Part (i): given the identified $\gamma(0),\dots,\gamma(T-1)$, the values of $\gamma(T)$ that are compatible with a stationary latent process form an explicit interval $[\gamma_-,\gamma_+]$, the set on which the $(T+1)$-dimensional Toeplitz matrix is positive semidefinite. $\gamma(T)$ is therefore partially identified. The midpoint of the interval is the value implied by the AR$(T-1)$ (maximum-entropy) extension.
+\item Part (ii): the premium is affine in $\gamma(T)$, and $\gamma(T)$ multiplies only the contribution of the oldest year. This explains why the extrapolation matters less for pricing than the width of the identified set suggests.
+\item Part (iii): under a parametric structure that is injective in the observed lags, $\gamma(T)$ is point identified; for S1 and S2 this holds for $T\ge2$ whenever $v>0$.
+\end{itemize}
+For the nonparametric premium, we now justify the extrapolation rule (Section 3.2): it continues the last observed decay ratio geometrically, which reproduces $\gamma(T)$ exactly under AR(1) dependence and never lets the covariance increase with the lag. Following a remark of another reviewer, the extrapolated value is then projected onto the estimated identified set, because the geometric continuation can otherwise produce an invalid covariance matrix. In the simulation design, the identified set for the central cell is $[-0.16,0.35]$ while the true $\gamma(5)=0.094$ almost coincides with the midpoint. The projection was needed in 1--4\% (the observed-lag matrix was valid but the extrapolated $\hat\gamma(T)$ was not); in a further 22--58\% the noisy $\hat\gamma(0)$ made the observed-lag matrix itself indefinite, and $\hat\gamma(0)$ was raised to restore positive definiteness (Section 3.2) of the replications. As before, the nonparametric premium is not recommended for pricing; the parametric structures identify $\gamma(T)$ by their functional form, and the robustness of the S1 premium to dependence outside the AR(1) family is examined in the new Study C (Table 9).}
+
+\item \emph{3. The hypothesis $H_0: \gamma(1)=\cdots=\gamma(T-1)$ in Section 3.4 does not necessarily imply that the latent risk is constant over time. The authors should clarify the statistical interpretation and limitations of this test.}
+
+\azure{We agree. A latent factor with a permanent and a transitory component, $\theta_{it}=1+U_i+V_{it}$, satisfies this hypothesis although its risk changes from year to year. We have therefore (Section 3.4):
+\begin{itemize}
+\item relabeled the test as a test of \emph{flat positive-lag covariances}, $H_0^{\rm flat}$;
+\item added a Wald test of the full static model, $H_0^{\rm static}:\gamma(0)=\gamma(1)=\dots=\gamma(T-1)$, which is the appropriate test of a time-constant latent factor but relies, through $\hat\gamma(0)$, on the diagonal variance model;
+\item added a paragraph ``What the tests can support'', which states the decision each test supports and its limitations. In particular, non-rejection of $H_0^{\rm flat}$ supports equal treatment of past years relative to one another but not a time-constant risk, and non-rejection of the no-serial-covariance test supports the naive premium only together with the a priori restriction that covariances do not increase with the lag, because $\gamma(T)$ is not identified.
+\end{itemize}
+The new Table 8 illustrates the distinction. Under the permanent-plus-transitory design, the flat test rejects in 8\% of the replications (its null is true), while the static test rejects in 11\% (it has little power here because the lag-zero restriction involves the noisy $\hat\gamma(0)$); the fitted static premium nevertheless captures almost all of the attainable gain in this design (premium error reduced by 12.8\% against 13.3\% for the oracle-parameter premium).}
+
+\item \emph{4. The asymptotic results in Proposition 2 appear to treat the Tweedie power parameter $p$ as known. Since $p$ is generally unknown in practice, the authors should clarify its estimation procedure and investigate whether its estimation affects the asymptotic distribution of the proposed estimators.}
+
+\azure{This is correct: the asymptotic result (now Proposition 3) treats $p$ as known, and we now say so explicitly. We have added Remark 2 (Section 3.3) and rewritten the paragraph ``Choice of $p$'' (Section 3.5).
+\begin{itemize}
+\item \textbf{Moment estimation and identification.} With the additional instrument $\hat q_{it}\log\hat\mu_{it}$, the diagonal block has three moment conditions for $(\gamma(0),a,p)$. We state the local identification condition ($a>0$ and linear independence of $1$, $\mu^{p-2}$ and $\mu^{p-2}\log\mu$, which holds as soon as $\log\mu_{it}$ takes three distinct values). The lag moments do not depend on $p$.
+\item \textbf{Effect on the asymptotic distribution.} Estimating $p$ does affect the asymptotic distribution of $\widehat\boeta$, because $q_{it}$ depends on $p$. Stacking the GLM quasi-score, the three diagonal moments and the lag moments gives a just-identified system in $(\bbeta,\boeta,p)$ whose sandwich covariance propagates the uncertainty in $\hat p$ (Remark 2). This is implemented in the code (function \texttt{stacked\_V}). Note that the overidentifying restriction that the extra instrument provides for fixed $p$ is then used up.
+\item \textbf{Practical estimator.} The simulations show that the diagonal moments carry little information about $p$ (Table 10: the moment estimate has an interquartile range of $[1.47,1.95]$ and falls at the edge of the search range in 52\% of the replications when $p=1.5$). We therefore recommend the marginal Tweedie profile likelihood, computed with the series density of Dunn and Smyth (2005). It is biased toward 2 when $v>0$, but the bias is small (median 1.53 for $p=1.5$), and Table 10 shows that overstating $p$ is much less harmful for the premium than understating it. The policyholder-level bootstrap of the whole procedure, with $p$ re-estimated in every draw, propagates the uncertainty in $\hat p$ into the standard errors and premiums; we use it in the empirical illustration (Table 11).
+\end{itemize}}
+
+\item \emph{5. The simulation study should consider different sample sizes, observation periods, and values of $p$. Moreover, some coverage probabilities in Table 5 are considerably below the nominal level of 95\%. The empirical sizes of the proposed hypothesis tests should also be investigated.}
+
+\azure{We have added Study C (Section 4.4) and extended Table 5.
+\begin{itemize}
+\item \textbf{Sample size, observation period and $p$} (Table 9): $I\in\{500,1000,5000\}$, $T\in\{3,8\}$ and $p\in\{1.2,1.8\}$ around the central cell. With $I=500$ the S1 premium still captures 72\% of the oracle gain and beats the naive premium in 94\% of replications, rising to 83\%, 92\% and 96\% for $I=1000$, $2000$ and $5000$, and the Wald coverage for $v$ improves from 86\% to 94\%. With $T=3$ the share is 83\% (with more boundary fits, since only two lags inform $\rho$) and with $T=8$ it is 96\%, while the static premium falls to 52\% because a long history of an evolving risk is far from exchangeable. With $p=1.2$ the share is 98\%; with $p=1.8$ (and the same dispersion) the latent signal is much weaker relative to the Tweedie noise, the oracle gain itself falls to 5.7\%, and S1 captures 59\% of it. We report this design as a limitation.
+\item \textbf{Coverage} (Table 5): we added policyholder-level bootstrap percentile intervals and a paragraph on the scope of the asymptotic approximation (Section 3.3). The bootstrap removes most of the undercoverage in the weak-signal cells: at $v=0.1$ its coverage for $v$ is 92--94\%, against 81--88\% for the Wald intervals, and for $0.25\le v\le1$ it is 90--95\% for $v$ and 88--94\% for $r(1)$. It does not cure the undercoverage in the heavy-tailed cells ($v=2$: 80--88\%), which is caused by a few extreme squared residuals that drive both the estimate and its resampling distribution. We state this honestly in Sections 4.2 and 6 and give a reliable operating range in the Discussion.
+\item \textbf{Empirical sizes} (Table 8): we added static and serially independent latent designs with $v\in\{0.1,0.5,2\}$, i.e., weak-signal and heavy-tailed cases, and report the sizes of the three Wald tests and of the $J$ tests. Under static latent risk, the flat and full static tests reject in 6--8\% and 7--11\% of replications and the $J$ test of S3 in 7--11\%; under serially independent latent risk, the flat test and the test of no serial covariance reject in 5--8\% and 7--13\%. Across the twenty grid cells, where S2 is correctly specified, its $J$ test rejects in 5--11\% (median 7.5\%). The tests are close to nominal for moderate latent variance and moderately oversized, up to about 13\%, when the latent variance and hence the tails of the squared residuals are large.
+\end{itemize}}
+
+\item \emph{6. The manuscript has a clear actuarial application background but contains no real data analysis. An empirical application using actual insurance claim data would strengthen the practical relevance of the proposed methodology. If such an analysis is not feasible, the authors should explain the reasons and discuss the resulting limitations.}
+
+\azure{We have added Section 5, an empirical illustration with the publicly available data of the Wisconsin Local Government Property Insurance Fund (building and contents claims of 1,211 local government entities, 2006--2010), which have been used widely in the actuarial literature (e.g., Frees et al., 2016). We estimate the model on 2006--2009 and validate the premiums on 2010. The latent signal in these data is very weak relative to the Tweedie noise (median signal-to-noise ratio $v/(aq_{it})$ of 0.002--0.007, against about 0.03 in our weakest simulation cells), and the tests do not reject for the uncapped losses. The fitted static premium nevertheless improves on the GLM premium in the validation year (mean squared error $-0.5\%$ uncapped and $-0.9\%$ capped at \$250{,}000; Gini index 0.32 for the uncapped losses), and the diagnostics (a negative NP estimate of $\gamma(0)$, AR(1) fits on the boundary, wide bootstrap intervals with $p$ re-estimated in every draw) correctly indicate that the dynamics cannot be identified from four years of data (Tables 11 and 12). We also discuss the limitations that the application reveals: with a few very large losses, the diagonal moment is poorly determined, and capping large losses, as is common in experience rating, stabilizes the estimates.}
+
+\end{itemize}
+
+\end{document}

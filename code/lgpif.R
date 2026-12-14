@@ -49,8 +49,8 @@ fit_all <- function(D, p, se = TRUE) {
     static = exch_weights(fits$S3$nat[1], fits$S3$nat[2], q, m),
     S1 = kalman_weights(fits$S1$nat[1], fits$S1$nat[2], fits$S1$nat[3], q, m)$w,
     S2 = bl_weights(S2$gam(0:T, fits$S2$nat), fits$S2$nat[3], q, m),
-    S1lag = kalman_weights(fits$S1lag$nat[1], fits$S1lag$nat[2], est$eta[2], q, m)$w,
-    NP = bl_weights(ne$gam, est$eta[2], q, m))
+    S1lag = kalman_weights(fits$S1lag$nat[1], fits$S1lag$nat[2], fits$S1lag$nat[3], q, m)$w,
+    NP = bl_weights(ne$gam, ne$a, q, m))
   prem <- sapply(w, function(wt) premium(est$mu_next, wt, e))
   list(beta = beta, est = est, fits = fits, ne = ne, prem = prem, w = w,
        tests = wald_tests(est$eta, est$V))

@@ -139,7 +139,7 @@ one_rep <- function(cell, seed) {
   # nonparametric gamma with the geometric tail for gamma(T), projected onto the
   # positive-semidefinite range (Proposition 3)
   ne <- np_extend(eta)
-  record("NP", premium(mu_next, bl_weights(ne$gam, eta[2], q, mask), e))
+  record("NP", premium(mu_next, bl_weights(ne$gam, ne$a, q, mask), e))
   out$np_repair <- ne$repaired; out$np_repair_base <- ne$base
   out$np_v <- eta[1]; out$np_a <- eta[2]; out$np_g1 <- eta[3]
   out$np_cov_g1 <- abs(eta[3] - tr$gam[2]) <= 1.96 * sqrt(V[3, 3])
@@ -183,7 +183,7 @@ one_rep <- function(cell, seed) {
 
   # lag-only variant: (v, rho) from the lag moments alone, a from the NP diagonal block
   f <- md_fit(S1_lagonly(eta[2]), eta, V, idx = 3:length(eta))
-  record("S1lag", premium(mu_next, kalman_weights(f$nat[1], f$nat[2], eta[2], q, mask)$w, e))
+  record("S1lag", premium(mu_next, kalman_weights(f$nat[1], f$nat[2], f$nat[3], q, mask)$w, e))
   out$S1lag_v <- f$nat[1]; out$S1lag_r1 <- f$nat[2]
   # equal-weight (unweighted) moments
   est_u <- np_estimate(X, Z, mask, beta, p, weighted = FALSE, expo = expo)
@@ -200,7 +200,7 @@ one_rep <- function(cell, seed) {
       record(tag, premium(es$mu_next, kalman_weights(f$nat[1], f$nat[2], f$nat[3], es$q, mask)$w, es$e))
       out[[paste0(tag, "_v")]] <<- f$nat[1]; out[[paste0(tag, "_r1")]] <<- f$nat[2]
     }
-    s1_at(p - 0.2, "S1pm"); s1_at(p + 0.2, "S1pp")
+    s1_at(p - 0.2, "S1pm"); s1_at(min(p + 0.2, 1.95), "S1pp")   # p = 2 is outside the model
     pp <- profile_p(X, Z, mask, expo)$p
     out$p_prof <- pp
     s1_at(pp, "S1pprof")

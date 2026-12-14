@@ -264,9 +264,10 @@ S3 <- list(  # exchangeable (static): gamma(l) = v
   start = function(eta) c(log(max(mean(eta[-(1:2)]), 1e-3)), log(max(eta[2], 1e-3))))
 
 S1_lagonly <- function(a_fixed) list(  # S1 fitted to the lag moments only; a fixed
+  # (a_fixed is the NP estimate, kept inside the same box as for the other structures)
   name = "S1lag", npar = 2, shift = 2, lower = LOWER3[1:2], upper = UPPER3[1:2],
   gam = S1$gam,
-  to_nat = function(u) c(exp(u[1]), plogis(u[2]), a_fixed),
+  to_nat = function(u) c(exp(u[1]), plogis(u[2]), min(max(a_fixed, 1e-4), 1e4)),
   start = function(eta) S1$start(eta)[1:2])
 
 struct_eta <- function(S, nat, T) {
@@ -344,25 +345,27 @@ wald_tests <- function(eta_hat, V) {
 np_extend <- function(eta_hat) {
   # Nonparametric gamma(0..T): observed lags from eta_hat, gamma(T) by the
   # geometric tail rule, then projected onto the interval of values for which
-  # the (T+1)-dimensional Toeplitz matrix is positive semidefinite (Proposition 3).
-  # If the observed Toeplitz matrix itself is not positive definite, the lags
-  # are first shrunk toward zero by the smallest factor that restores it.
+  # the (T+1)-dimensional Toeplitz matrix is positive semidefinite (Proposition 2).
+  # If the observed Toeplitz matrix itself is not positive definite, gamma(0)
+  # (the least reliable estimate, driven by the squared residuals) is raised
+  # until the minimum eigenvalue equals 5% of gamma(0).
   g <- c(eta_hat[1], eta_hat[-(1:2)])        # gamma(0..T-1)
   n <- length(g)
   repaired_base <- FALSE
   toep <- function(x) outer(seq_along(x), seq_along(x), function(s, t) x[abs(s - t) + 1])
-  if (g[1] <= 0) return(list(gam = c(g * 0, 0), repaired = TRUE, base = TRUE, lo = 0, hi = 0))
-  if (min(eigen(toep(g), symmetric = TRUE, only.values = TRUE)$values) <= 1e-8 * g[1]) {
-    f <- function(lam) min(eigen(toep(c(g[1], lam * g[-1])), symmetric = TRUE,
-                                 only.values = TRUE)$values) - 1e-6 * g[1]
-    lam <- uniroot(f, c(0, 1))$root
-    g <- c(g[1], lam * g[-1]); repaired_base <- TRUE
+  a <- min(max(eta_hat[2], 1e-4), 1e4)     # nugget kept in the same box as for S1-S3
+  if (g[1] <= 0) return(list(gam = c(g * 0, 0), a = a, repaired = TRUE, base = TRUE, lo = 0, hi = 0))
+  lmin <- min(eigen(toep(g), symmetric = TRUE, only.values = TRUE)$values)
+  if (lmin <= 0) {
+    # raising gamma(0) by delta raises every eigenvalue by delta
+    delta <- (0.05 * g[1] - lmin) / 0.95
+    g[1] <- g[1] + delta; repaired_base <- TRUE
   }
   tail <- if (n >= 3 && g[n - 1] > 0 && g[n] > 0) g[n] * min(g[n] / g[n - 1], 1) else
           if (n == 2 && g[2] > 0) g[2]^2 / g[1] else 0
   rng <- gamma_T_range(g)
   gT <- min(max(tail, rng[1]), rng[2])
-  list(gam = c(g, gT), repaired = repaired_base || (gT != tail), base = repaired_base,
+  list(gam = c(g, gT), a = a, repaired = repaired_base || (gT != tail), base = repaired_base,
        lo = rng[1], hi = rng[2], tail = tail)
 }
 

@@ -18,6 +18,7 @@ load_cell <- function(name) readRDS(file.path(RES, paste0(name, ".rds")))
 
 # --- formatting helpers -------------------------------------------------------
 f <- function(x, d = 2) {
+  x <- ifelse(round(x, d) == 0, 0, x)                 # no "-0.0"
   s <- formatC(x, format = "f", digits = d)
   ifelse(substr(s, 1, 1) == "-", paste0("$-$", substring(s, 2)), s)
 }
@@ -137,12 +138,15 @@ rows <- character()
 for (nm in names(NULLS)) if (have(nm)) {
   r <- load_cell(nm)$reps
   rows <- c(rows, row(NULLS[[nm]], rejp(r$p_flat), rejp(r$p_static), rejp(r$p_nodep),
-                      rejp(r$S1_pJ), rejp(r$S2_pJ), rejp(r$S3_pJ), fs(share(r, "static")), fs(share(r, "S1"))))
-  summary_list[[nm]] <- list(flat = mean(r$p_flat < .05), static = mean(r$p_static < .05),
+                      rejp(r$S1_pJ), rejp(r$S2_pJ), rejp(r$S3_pJ),
+                      f(rel_red(r, "static", "pe")[1], 1), f(rel_red(r, "S1", "pe")[1], 1),
+                      f(rel_red(r, "oracle_param", "pe")[1], 1)))
+  summary_list[[paste0("null_", nm)]] <- list(flat = mean(r$p_flat < .05), static = mean(r$p_static < .05),
                              nodep = mean(r$p_nodep < .05), J = sapply(c("S1_pJ", "S2_pJ", "S3_pJ"),
                              function(k) mean(r[[k]] < .05)),
                              share = sapply(c("static", "S1", "S2", "NP"), function(m) share(r, m)),
                              red_pe_op = rel_red(r, "oracle_param", "pe")[1],
+                             red_pe = sapply(c("static", "S1"), function(m) rel_red(r, m, "pe")[1]),
                              med = sapply(r[c("S1_v", "S1_r1", "S3_v")], median))
 }
 write_tab("tab_size", rows)

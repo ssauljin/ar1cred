@@ -40,8 +40,11 @@ cat("policies:", length(D$ids), " observed policy-years:", sum(D$mask),
 fit_all <- function(D, p, se = TRUE) {
   beta <- fit_glm(D$X, D$Z, D$mask, p)
   est <- np_estimate(D$X, D$Z, D$mask, beta, p, stage1 = se)
-  fits <- lapply(list(S1 = S1, S2 = S2, S3 = S3), function(S) md_fit(S, est$eta, est$V))
-  fits$S1lag <- md_fit(S1_lagonly(est$eta[2]), est$eta, est$V, idx = 3:length(est$eta))
+  st <- static_starts(est$eta, est$V)      # S3 is nested in S1 and S2 at rho = 1
+  fits <- lapply(list(S1 = S1, S2 = S2, S3 = S3), function(S)
+    md_fit(S, est$eta, est$V, extra = if (S$name != "S3") list(st[[S$name]])))
+  fits$S1lag <- md_fit(S1_lagonly(est$eta[2]), est$eta, est$V, idx = 3:length(est$eta),
+                       extra = list(st$S1lag))
   ne <- np_extend(est$eta)
   q <- est$q; e <- est$e; m <- D$mask
   w <- list(

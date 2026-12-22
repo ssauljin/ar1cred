@@ -287,11 +287,13 @@ num_jac <- function(f, x, h = 1e-6) {
   J
 }
 
-md_fit <- function(S, eta_hat, V, idx = seq_along(eta_hat), u0 = NULL, shifts = c(0, 1, -1)) {
+md_fit <- function(S, eta_hat, V, idx = seq_along(eta_hat), u0 = NULL, shifts = c(0, 1, -1),
+                   extra = NULL) {
   # Minimum-distance fit Q(psi) = (eta_hat - eta(psi))' V^{-1} (eta_hat - eta(psi)).
   # The moment conditions are linear in eta, so this is the efficient two-step
   # GMM estimator, and Q at the minimum is Hansen's J statistic.
-  # idx selects a subset of eta (e.g. lags only).
+  # idx selects a subset of eta (e.g. lags only); extra is a list of additional
+  # starting values on the unconstrained scale (see static_starts).
   T <- length(eta_hat) - 1
   Vi <- solve(V[idx, idx, drop = FALSE])
   eh <- eta_hat[idx]
@@ -301,10 +303,13 @@ md_fit <- function(S, eta_hat, V, idx = seq_along(eta_hat), u0 = NULL, shifts = 
     if (is.finite(val)) val else 1e300
   }
   if (is.null(u0)) u0 <- S$start(eta_hat)
-  best <- NULL
-  for (shift in shifts) {
+  starts <- c(lapply(shifts, function(shift) {
     st <- u0
     if (!is.null(S$shift)) st[S$shift] <- st[S$shift] + shift
+    st
+  }), extra)
+  best <- NULL
+  for (st in starts) {
     st <- pmin(pmax(st, S$lower), S$upper)
     res <- optim(st, Q, method = "L-BFGS-B", lower = S$lower, upper = S$upper,
                  control = list(factr = 10, pgtol = 0, maxit = 1000))
@@ -317,6 +322,19 @@ md_fit <- function(S, eta_hat, V, idx = seq_along(eta_hat), u0 = NULL, shifts = 
   df <- length(idx) - S$npar
   list(nat = nat, u = best$par, Vnat = Vnat, J = best$value, df = df,
        pJ = if (df > 0) pchisq(best$value, df, lower.tail = FALSE) else NA)
+}
+
+static_starts <- function(eta_hat, V) {
+  # Starting values at the static edge (rho near 1) of S1, S2 and lag-only S1.
+  # S3 is the limit of S1 and S2 as rho -> 1, so the minimized criterion of S1
+  # and S2 cannot exceed that of S3. With a weak signal and gamma_hat(0) < 0 the
+  # starting values read off eta_hat can end in the other corner (v -> 0) and
+  # violate this; starting from the S3 fit as well rules it out.
+  s3 <- md_fit(S3, eta_hat, V)$nat
+  g <- eta_hat[-(1:2)]; w <- colSums(solve(V[-(1:2), -(1:2), drop = FALSE]))
+  v_lag <- max(sum(w * g) / sum(w), 1e-4)     # GLS estimate of a common lag covariance
+  list(S1 = c(log(s3[1]), 9, log(s3[2])), S2 = c(log(log1p(s3[1])), 9, log(s3[2])),
+       S1lag = c(log(v_lag), 9))
 }
 
 wald_tests <- function(eta_hat, V) {

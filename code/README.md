@@ -10,7 +10,7 @@ R (version 4.3 or later), base packages only (`stats`, `graphics`, `parallel`).
 | `lgpif.R` | Empirical illustration with the Wisconsin Local Government Property Insurance Fund (`../data/PropertyFundInsample.csv`), including a bootstrap of the whole procedure with p re-estimated |
 | `make_tables.R` | Builds `../results/tables/*.tex`, `../figures/*.pdf` and `../results/summary.rds`, and inlines the tables into `../main.tex` |
 
-Reproduce (about 3 hours on 4 cores). Run from this folder:
+Reproduce (about 5 hours on 4 cores). Run from this folder:
 
 ```
 Rscript test_core.R
@@ -25,6 +25,10 @@ cd .. && latexmk -pdf main.tex
 ## Software
 
 R 4.3 or later with the base packages `stats`, `graphics` and `parallel` only; no packages need to be installed. The manuscript is compiled with `latexmk -pdf` and the MDPI class in `../Definitions/`.
+
+## Starting values
+
+S3 is the limit of S1 and S2 as rho -> 1, so the minimized criterion of S1 and S2 cannot exceed that of S3. With a weak latent signal the criterion can have a second, local minimum near v = 0. All S1, S2 and lag-only fits, including the bootstrap refits, are therefore also started from the static fit (`static_starts()` in `tweedie_gmm.R`), and the best solution is kept.
 
 ## Simulation settings
 
@@ -83,6 +87,6 @@ Static and independent designs set r(1) = 1 and 0. `pt` and `pa` are the permane
 
 ## Running time
 
-On 4 cores: the 20 grid designs with bootstrap take about 3-5 minutes each, the p designs about 12-25 minutes each (profile likelihood in every replication), the other designs under a minute each, and `lgpif.R 200` about 30 minutes.
+On 4 cores: the 20 grid designs with bootstrap take about 8-10 minutes each, the p designs about 12-25 minutes each (profile likelihood in every replication), the other designs about 1-2 minutes each, and `lgpif.R 200` about 30 minutes.
 
 The data file `PropertyFundInsample.csv` is from the open textbook *Loss Data Analytics* (https://github.com/OpenActTexts/Loss-Data-Analytics, folder `Data`).

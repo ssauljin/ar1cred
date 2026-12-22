@@ -37,11 +37,11 @@
 \newcommand{\bpsi}{\boldsymbol{\psi}}
 \newcommand{\boeta}{\boldsymbol{\eta}}
 \newcommand{\bone}{\mathbf{1}}
-% revision highlighting (for the final version: \renewcommand{\rev}[1]{#1}, \renewcommand{\revcolor}{} and an empty revblock)
+% revision highlighting: first-round marks (formerly purple) are switched off; second-round marks are blue
 \usepackage{xcolor}
-\newcommand{\rev}[1]{\textcolor{purple}{#1}}           % short insertions without paragraph breaks
-\newcommand{\revcolor}{\color{purple}}                 % inside floats of a revblock
-\newenvironment{revblock}{\par\color{purple}}{\par}    % whole blocks
+\newcommand{\rev}[1]{#1}                                % first-round insertions, no longer highlighted
+\newcommand{\revcolor}{}                                % first-round floats, no longer highlighted
+\newenvironment{revblock}{\par}{\par}                   % first-round blocks, no longer highlighted
 \newcommand{\revtwo}[1]{\textcolor{blue}{#1}}          % second-round changes (final version: \renewcommand{\revtwo}[1]{#1})
 \setlist[enumerate]{leftmargin=3em,labelsep=0.5em}
 

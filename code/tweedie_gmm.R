@@ -509,10 +509,11 @@ stacked_V <- function(X, Z, mask, beta, p, est, expo = NULL, estimate_p = TRUE, 
   list(V = Vfull[d + 1:K, d + 1:K], Vfull = Vfull, se_p = if (estimate_p) sqrt(Vfull[d + K + 1, d + K + 1]))
 }
 
-boot_md <- function(est, S, fit, B = 399, transform = function(n) n) {
+boot_md <- function(est, S, fit, B = 399, transform = function(n) n, extra = NULL) {
   # Policy-level bootstrap of the minimum-distance fit. Each draw resamples
   # policyholders, recomputes eta* from the resampled (stage-1-corrected)
-  # contributions, and refits the structure (V held fixed, warm start).
+  # contributions, and refits the structure (V held fixed), starting from the
+  # original fit and from the values in extra (see static_starts).
   I <- nrow(est$m)
   draws <- matrix(NA, B, length(transform(fit$nat)))
   for (b in 1:B) {
@@ -520,7 +521,7 @@ boot_md <- function(est, S, fit, B = 399, transform = function(n) n) {
     Ab <- abar(list(A = est$blk$A[id, , drop = FALSE], Ad = est$blk$Ad[id, , drop = FALSE]))
     eb <- est$eta + tryCatch(solve(Ab, colMeans(est$m[id, , drop = FALSE])), error = function(e) NA)
     if (anyNA(eb)) next
-    fb <- md_fit(S, eb, est$V, u0 = fit$u, shifts = 0)
+    fb <- md_fit(S, eb, est$V, u0 = fit$u, shifts = 0, extra = extra)
     draws[b, ] <- transform(fb$nat)
   }
   draws

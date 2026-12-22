@@ -150,9 +150,10 @@ one_rep <- function(cell, seed) {
   rng <- tryCatch(gamma_T_range(tr$gam[1:T]), error = function(err) c(NA, NA))
   out$gT_lo <- rng[1]; out$gT_hi <- rng[2]
 
+  st <- static_starts(eta, V)                    # S3 is nested in S1 and S2 at rho = 1
   fits <- list()
   for (S in list(S1, S2, S3)) {
-    f <- md_fit(S, eta, V)
+    f <- md_fit(S, eta, V, extra = if (S$name != "S3") list(st[[S$name]]))
     fits[[S$name]] <- f
     a <- f$nat[length(f$nat)]
     w <- switch(S$name,
@@ -175,19 +176,19 @@ one_rep <- function(cell, seed) {
   # policy-level bootstrap percentile intervals (S2, log v and r(1))
   if (cell$boot) {
     trf <- function(n) { vr <- v_and_r1("S2", n); c(log(vr[1]), vr[2]) }
-    bd <- boot_md(est, S2, fits$S2, B = 299, transform = trf)
+    bd <- boot_md(est, S2, fits$S2, B = 299, transform = trf, extra = list(st$S2))
     ci <- apply(bd, 2, quantile, c(0.025, 0.975), na.rm = TRUE)
     out$S2_bcov_v <- ci[1, 1] <= log(tr$gam[1]) && log(tr$gam[1]) <= ci[2, 1]
     out$S2_bcov_r1 <- ci[1, 2] <= r10 && r10 <= ci[2, 2]
   }
 
   # lag-only variant: (v, rho) from the lag moments alone, a from the NP diagonal block
-  f <- md_fit(S1_lagonly(eta[2]), eta, V, idx = 3:length(eta))
+  f <- md_fit(S1_lagonly(eta[2]), eta, V, idx = 3:length(eta), extra = list(st$S1lag))
   record("S1lag", premium(mu_next, kalman_weights(f$nat[1], f$nat[2], f$nat[3], q, mask)$w, e))
   out$S1lag_v <- f$nat[1]; out$S1lag_r1 <- f$nat[2]
   # equal-weight (unweighted) moments
   est_u <- np_estimate(X, Z, mask, beta, p, weighted = FALSE, expo = expo)
-  f <- md_fit(S1, est_u$eta, est_u$V)
+  f <- md_fit(S1, est_u$eta, est_u$V, extra = list(static_starts(est_u$eta, est_u$V)$S1))
   record("S1unw", premium(mu_next, kalman_weights(f$nat[1], f$nat[2], f$nat[3], q, mask)$w, e))
   out$S1unw_v <- f$nat[1]; out$S1unw_r1 <- f$nat[2]
 
@@ -196,7 +197,7 @@ one_rep <- function(cell, seed) {
     s1_at <- function(pw, tag) {
       b <- fit_glm(X, Z, mask, pw, expo = expo)
       es <- np_estimate(X, Z, mask, b, pw, expo = expo)
-      f <- md_fit(S1, es$eta, es$V)
+      f <- md_fit(S1, es$eta, es$V, extra = list(static_starts(es$eta, es$V)$S1))
       record(tag, premium(es$mu_next, kalman_weights(f$nat[1], f$nat[2], f$nat[3], es$q, mask)$w, es$e))
       out[[paste0(tag, "_v")]] <<- f$nat[1]; out[[paste0(tag, "_r1")]] <<- f$nat[2]
     }
